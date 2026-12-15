@@ -1,0 +1,44 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+/build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing & coverage
+/coverage
+
+# Environment variables
+.env
+.env*.local
+!.env.example
+
+# Debug & logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# Deployment
+.vercel
+
+# Local / unused raw asset archive (site serves from /public/assets)
+/Trinity_Plas_Tech_Assets/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pem
+*.tmp
+*.bak
+.vscode/
+.idea/
