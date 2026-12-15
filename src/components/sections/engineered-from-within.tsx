@@ -1,92 +1,79 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { Flame, Layers, Shield, Sparkles, Maximize2, Minimize2 } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Flame, Layers, Maximize2, Minimize2, RotateCcw, Shield, Sparkles } from "lucide-react";
 
 interface LaminateLayerItem {
   id: string;
   code: string;
   name: string;
-  shortName: string;
   material: string;
-  metric: string;
+  benefit: string;
   detail: string;
   shieldTarget: string;
+  asset: string;
   icon: "print" | "barrier" | "bond" | "seal";
-  planeStyle: string;
-  glowColor: string;
-  badgeClass: string;
 }
 
 const LAMINATE_LAYERS: LaminateLayerItem[] = [
   {
     id: "outer-print",
     code: "LAYER 01",
-    name: "High-Definition Outer Print Film",
-    shortName: "Outer Print",
+    name: "Outer Print Film",
     material: "12 µm PET / BOPP",
-    metric: "Scuff & UV Shield",
+    benefit: "Scuff & UV Shield.",
     detail:
       "Surface or reverse rotogravure print film engineered for razor-sharp shelf presence, scratch resistance, and matte/gloss tactile finishes.",
     shieldTarget: "Shelf Impact & Abrasion",
+    asset: "/assets/layers/02_outer_print_film.png",
     icon: "print",
-    planeStyle:
-      "bg-gradient-to-br from-[#343333] via-[#262525] to-[#171616] border-white/25 text-white",
-    glowColor: "rgba(255, 255, 255, 0.22)",
-    badgeClass: "bg-trinity-charcoal text-white",
   },
   {
     id: "barrier-core",
     code: "LAYER 02",
-    name: "Metalised / High-Barrier Core",
-    shortName: "Barrier Core",
-    material: "12 µm MET-PET / Alu-Foil",
-    metric: "99.9% OTR / WVTR Lock",
+    name: "High-Barrier Core",
+    material: "12 µm MET-PET / Aluminium Foil",
+    benefit: "99.9% OTR / WVTR Lock.",
     detail:
-      "Blocks oxygen, moisture vapour, UV light, and volatile aroma or chemical migration across long-haul climate swings.",
+      "Reflective metallic barrier film that blocks oxygen, moisture vapour, UV light, and volatile aroma migration across long-haul climate swings.",
     shieldTarget: "Oxygen, Moisture & UV",
+    asset: "/assets/layers/03_high_barrier_core.png",
     icon: "barrier",
-    planeStyle:
-      "bg-gradient-to-br from-[#EA2427] via-[#C91D20] to-[#8F1214] border-[#FF6B6D]/45 text-white",
-    glowColor: "rgba(234, 36, 39, 0.45)",
-    badgeClass: "bg-trinity-red text-white",
   },
   {
     id: "lamination-bond",
     code: "LAYER 03",
     name: "Specialised Lamination Bond",
-    shortName: "PU Bond",
     material: "Solvent / Solventless PU",
-    metric: "Zero Delamination",
+    benefit: "Zero Delamination.",
     detail:
-      "High-strength polyurethane adhesive matrix engineered to resist aggressive surfactants, edible oils, essential fragrances, and heat.",
+      "Translucent high-strength polyurethane adhesive matrix engineered to resist aggressive surfactants, edible oils, essential fragrances, and heat.",
     shieldTarget: "Oils, Surfactants & Stress",
+    asset: "/assets/layers/04_lamination_bond.png",
     icon: "bond",
-    planeStyle:
-      "bg-gradient-to-br from-[#F59121] via-[#E57C10] to-[#B85C05] border-[#FFC078]/50 text-[#1D1C1C]",
-    glowColor: "rgba(245, 145, 33, 0.45)",
-    badgeClass: "bg-trinity-orange text-trinity-charcoal",
   },
   {
     id: "inner-sealant",
     code: "LAYER 04",
     name: "Engineered Inner Sealant",
-    shortName: "Inner Sealant",
     material: "40–120 µm mLLDPE",
-    metric: "High-Speed FFS Weld",
+    benefit: "High-Speed FFS Weld.",
     detail:
-      "High-metallocene sealant tuned for hydraulic drop impact, sharp-grain puncture resistance, and leak-proof seals even through residue.",
+      "Smooth, milky-white high-metallocene sealant tuned for hydraulic drop impact, sharp-grain puncture resistance, and leak-proof seals.",
     shieldTarget: "Drop, Burst & Seal Integrity",
+    asset: "/assets/layers/05_inner_sealant.png",
     icon: "seal",
-    planeStyle:
-      "bg-gradient-to-br from-[#FFFFFF] via-[#F2F1EF] to-[#DFDDD9] border-trinity-charcoal/20 text-trinity-charcoal",
-    glowColor: "rgba(245, 145, 33, 0.25)",
-    badgeClass: "bg-trinity-surface text-trinity-charcoal border border-trinity-border",
   },
 ];
 
-function LayerIcon({ icon, className = "h-4 w-4" }: { icon: LaminateLayerItem["icon"]; className?: string }) {
+function LayerIcon({
+  icon,
+  className = "h-4 w-4",
+}: {
+  icon: LaminateLayerItem["icon"];
+  className?: string;
+}) {
   switch (icon) {
     case "print":
       return <Sparkles className={className} strokeWidth={1.75} />;
@@ -100,359 +87,357 @@ function LayerIcon({ icon, className = "h-4 w-4" }: { icon: LaminateLayerItem["i
 }
 
 export function EngineeredFromWithin() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [isExploded, setIsExploded] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const completePouchRef = useRef<HTMLImageElement | null>(null);
+  const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const scrollSpread = useTransform(scrollYProgress, [0.1, 0.5], [0.88, 1.04]);
+  const animateLayers = useCallback((selected: number | null, expanded: boolean) => {
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const spreadScale = isMobile ? 0.58 : 1;
+
+    if (selected === null && !expanded) {
+      // Kill any pending delayed tweens so no layer glitches after mouse leave
+      if (completePouchRef.current) {
+        gsap.killTweensOf(completePouchRef.current);
+        gsap.to(completePouchRef.current, {
+          opacity: 1,
+          duration: 0.4,
+          ease: "power3.out",
+        });
+      }
+
+      layerRefs.current.forEach((el) => {
+        if (!el) return;
+        gsap.killTweensOf(el);
+        gsap.to(el, {
+          x: 0,
+          y: 0,
+          z: 0,
+          rotateY: 0,
+          rotateX: 0,
+          scale: 1,
+          opacity: 0,
+          duration: 0.4,
+          ease: "power3.out",
+        });
+      });
+      return;
+    }
+
+    // Fade out complete pouch to reveal individual physical layers
+    if (completePouchRef.current) {
+      gsap.killTweensOf(completePouchRef.current);
+      gsap.to(completePouchRef.current, {
+        opacity: 0,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+
+    // Animate each of the 4 layers independently with realistic 3D peel/separation
+    layerRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const isSelected = idx === selected;
+      const delta = selected !== null ? idx - selected : 0;
+
+      // Base fan positions so all 4 layers remain visible in their true stacking order
+      let x = (idx - 1.5) * 26 * spreadScale;
+      let y = (idx - 1.5) * 6 * spreadScale;
+      let z = (3 - idx) * 14;
+      let rotateY = -12;
+      let rotateX = 3;
+      let scale = 0.96;
+      let opacity = 0.72;
+
+      if (isSelected) {
+        // Selected layer peels/separates farther outward with pronounced 3D perspective
+        x = (idx === 0 ? -56 : idx === 1 ? -22 : idx === 2 ? 18 : 54) * spreadScale;
+        y = (idx === 0 ? -14 : idx === 1 ? -6 : idx === 2 ? 4 : 12) * spreadScale;
+        z = idx === 0 ? 78 : idx === 1 ? 56 : idx === 2 ? 42 : 52;
+        rotateY = idx === 0 ? -20 : idx === 1 ? -16 : idx === 2 ? -13 : -10;
+        rotateX = idx === 0 ? 6 : 4;
+        scale = 1.04;
+        opacity = 1;
+      } else if (delta < 0) {
+        // Layers in front of selected peel slightly aside so selected is clearly visible
+        x -= 16 * spreadScale;
+        z += 12;
+        opacity = 0.48;
+      } else {
+        // Layers behind selected stay visible in stack
+        x += 12 * spreadScale;
+        opacity = 0.82;
+      }
+
+      gsap.to(el, {
+        x,
+        y,
+        z,
+        rotateY,
+        rotateX,
+        scale,
+        opacity,
+        duration: 0.55,
+        delay: Math.abs(delta) * 0.03,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    });
+  }, []);
 
   useEffect(() => {
-    if (isPaused || hoveredIdx !== null) return;
-    const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % LAMINATE_LAYERS.length);
-    }, 3600);
-    return () => clearInterval(timer);
-  }, [isPaused, hoveredIdx]);
+    animateLayers(activeIdx, isExpanded);
+  }, [activeIdx, isExpanded, animateLayers]);
 
-  const focusedIdx = hoveredIdx ?? activeIdx;
-  const activeLayer = LAMINATE_LAYERS[focusedIdx];
+  const activeLayer = activeIdx !== null ? LAMINATE_LAYERS[activeIdx] : null;
 
   return (
-    <section
-      ref={sectionRef}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden border-b border-trinity-border bg-white py-16 sm:py-24"
-    >
+    <section className="relative overflow-hidden border-b border-trinity-border bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* LEFT COLUMN: Editorial Header + Interactive 4-Layer Architecture Selector */}
+          {/* LEFT COLUMN: Title, Instruction & 4 Interactive Layer Cards */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-3">
               <span className="h-7 w-[2px] bg-trinity-orange" />
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] tracking-tight">
-                <span className="font-light text-trinity-charcoal">ENGINEERED </span>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight text-trinity-charcoal">
+                <span className="font-light">ENGINEERED </span>
                 <span className="font-bold text-trinity-red">FROM WITHIN</span>
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base leading-relaxed text-trinity-charcoal/75">
-              Every Trinity structure is purpose-built from outer print clarity to inner sealant
-              toughness. Inspect each layer of our 4-ply engineering stack.
+            <p className="text-sm sm:text-base text-trinity-charcoal/75 leading-relaxed">
+              Explore the 4-ply laminate structure.
             </p>
 
             {/* Interactive Layer List */}
-            <div className="mt-7 space-y-2.5">
+            <div
+              className="mt-6 space-y-3"
+              onMouseLeave={() => {
+                // Only auto-reset on desktop hover-out
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                  setActiveIdx(null);
+                }
+              }}
+            >
               {LAMINATE_LAYERS.map((layer, idx) => {
-                const isSelected = focusedIdx === idx;
+                const isSelected = activeIdx === idx;
                 return (
                   <button
                     key={layer.id}
                     type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => {
-                      setActiveIdx(idx);
-                      setHoveredIdx(idx);
-                    }}
-                    onMouseLeave={() => setHoveredIdx(null)}
-                    className={`group relative w-full overflow-hidden rounded-xl border p-4 text-left transition-all cursor-pointer ${
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    onClick={() =>
+                      setActiveIdx((prev) => (prev === idx ? null : idx))
+                    }
+                    className={`group relative w-full overflow-hidden rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                       isSelected
-                        ? "border-trinity-charcoal/30 bg-trinity-surface shadow-[0_12px_28px_-14px_rgba(45,44,44,0.22)]"
-                        : "border-trinity-border/80 bg-white hover:border-trinity-charcoal/25 hover:bg-trinity-surface/40"
+                        ? "border-trinity-red/45 bg-trinity-surface shadow-[0_14px_30px_-14px_rgba(234,36,39,0.22)]"
+                        : "border-trinity-border bg-white hover:border-trinity-charcoal/30 hover:bg-trinity-surface/50"
                     }`}
                   >
-                    {/* Animated active vertical indicator */}
-                    {isSelected && (
-                      <motion.span
-                        layoutId="engineeredActiveBar"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-trinity-orange to-trinity-red"
-                      />
-                    )}
+                    {/* Red Accent Bar */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-0 bottom-0 w-1 bg-trinity-red transition-transform duration-300 origin-top ${
+                        isSelected ? "scale-y-100" : "scale-y-0"
+                      }`}
+                    />
 
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-3">
                         <span
-                          className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs transition-colors ${
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                             isSelected
                               ? "bg-trinity-red text-white"
                               : "bg-trinity-surface text-trinity-charcoal/70 group-hover:text-trinity-red"
                           }`}
                         >
-                          <LayerIcon icon={layer.icon} className="h-3.5 w-3.5" />
+                          <LayerIcon icon={layer.icon} className="h-4 w-4" />
                         </span>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-stat text-[10px] font-bold uppercase tracking-widest text-trinity-red">
+                            <span className="font-stat text-[11px] font-bold uppercase tracking-widest text-trinity-red">
                               {layer.code}
                             </span>
-                            <span className="text-[10px] font-medium text-trinity-charcoal/50">
+                            <span className="text-[11px] font-medium text-trinity-charcoal/55">
                               · {layer.material}
                             </span>
                           </div>
-                          <div className="font-display text-sm font-bold text-trinity-charcoal">
+                          <div className="font-display text-sm sm:text-base font-bold text-trinity-charcoal">
                             {layer.name}
                           </div>
                         </div>
                       </div>
 
-                      <span className="hidden sm:inline-block rounded-full bg-white px-2.5 py-0.5 border border-trinity-border font-stat text-[10px] font-semibold text-trinity-charcoal/75 shrink-0">
-                        {layer.metric}
+                      <span className="hidden sm:inline-block rounded-full border border-trinity-border bg-white px-2.5 py-0.5 font-stat text-[11px] font-semibold text-trinity-charcoal/80 shrink-0">
+                        {layer.benefit}
                       </span>
                     </div>
 
-                    <AnimatePresence initial={false}>
-                      {isSelected && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="mt-2.5 pl-9 text-xs leading-relaxed text-trinity-charcoal/75">
+                    {/* Expanded Technical Details */}
+                    <div
+                      className={`grid transition-all duration-300 ease-out ${
+                        isSelected
+                          ? "grid-rows-[1fr] opacity-100 mt-3"
+                          : "grid-rows-[0fr] opacity-0 mt-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pl-11 space-y-1.5">
+                          <p className="text-xs leading-relaxed text-trinity-charcoal/75">
                             {layer.detail}
                           </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-trinity-charcoal/85">
+                            <span>Benefit: {layer.benefit}</span>
+                            <span className="text-trinity-red">
+                              Target: {layer.shieldTarget}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </button>
                 );
               })}
             </div>
+
+            {/* Mobile / Explicit Reset to Assembled View */}
+            {activeIdx !== null && (
+              <div className="mt-4 flex items-center justify-between lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setActiveIdx(null)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-trinity-border bg-white px-3 py-1.5 text-xs font-semibold text-trinity-charcoal hover:border-trinity-red hover:text-trinity-red cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Return to Assembled Pouch
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* RIGHT COLUMN: 3D Isometric Exploded Laminate Showcase Stage (Dribbble-inspired) */}
+          {/* RIGHT COLUMN: Clean White 3D Pouch & Independent Layer Visualization */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-trinity-charcoal/15 bg-[#1D1C1C] p-6 sm:p-8 text-white shadow-[0_28px_60px_-20px_rgba(29,28,28,0.45)] min-h-[470px] sm:min-h-[520px] flex flex-col justify-between">
-              {/* Subtle Blueprint Grid + Ambient Trinity Glow */}
+            <div
+              ref={stageRef}
+              className="relative flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-trinity-charcoal p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] overflow-hidden text-white"
+            >
+              {/* Subtle Blueprint Grid + Clean Neutral Spotlight */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20"
+                className="pointer-events-none absolute inset-0 opacity-45"
                 style={{
                   backgroundImage:
-                    "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+                    "linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px)",
                   backgroundSize: "32px 32px",
                 }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(245,145,33,0.16)_0%,rgba(234,36,39,0.09)_35%,transparent_72%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.08)_0%,transparent_68%)]"
               />
 
-              {/* Stage Top Bar: Live Telemetry + Exploded/Bonded Toggle */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-2 w-2 rounded-full bg-trinity-orange animate-pulse" />
-                  <span className="font-stat text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
-                    4-Ply Laminate Cross-Section
-                  </span>
-                </div>
-
+              {/* Top-Right Expand / Assemble Button */}
+              <div className="relative z-20 flex w-full justify-end mb-1">
                 <button
                   type="button"
-                  onClick={() => setIsExploded((prev) => !prev)}
+                  onClick={() => {
+                    setIsExpanded((prev) => !prev);
+                    setActiveIdx(null);
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-stat text-[11px] font-medium text-white/85 backdrop-blur-sm transition-colors hover:border-trinity-orange hover:text-trinity-orange cursor-pointer"
                 >
-                  {isExploded ? (
+                  {isExpanded ? (
                     <>
                       <Minimize2 className="h-3.5 w-3.5 text-trinity-orange" />
-                      Bond Stack
+                      Assemble Pouch
                     </>
                   ) : (
                     <>
                       <Maximize2 className="h-3.5 w-3.5 text-trinity-orange" />
-                      Explode Layers
+                      Expand Layers
                     </>
                   )}
                 </button>
               </div>
 
-              {/* Center 3D Isometric Film Planes — Hovering package or left content expands the stack */}
-              <motion.div
-                style={{ scale: scrollSpread }}
-                onMouseEnter={() => {
-                  if (hoveredIdx === null) setHoveredIdx(activeIdx);
-                }}
-                onMouseLeave={() => setHoveredIdx(null)}
-                className="relative z-10 my-6 flex h-[280px] sm:h-[310px] items-center justify-center"
+              {/* 3D Aligned Pouch Stage */}
+              <div
+                className="relative w-full max-w-[320px] sm:max-w-[400px] h-[280px] sm:h-[350px] flex items-center justify-center"
+                style={{ perspective: "1400px" }}
               >
+                {/* Soft realistic ground shadow */}
                 <div
-                  className="relative h-full w-full max-w-[400px] flex items-center justify-center"
-                  style={{ perspective: "1200px" }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-6 w-[54%] rounded-full bg-black/20 blur-xl"
+                />
+
+                {/* Default State: Complete Assembled Pouch */}
+                <div className="pointer-events-none absolute inset-0 scale-[2.35]">
+                  <img
+                    ref={completePouchRef}
+                    src="/assets/layers/01_complete_pouch.png"
+                    alt="Trinity Plas Tech Complete Assembled Pouch"
+                    className="h-full w-full object-contain drop-shadow-[0_24px_34px_rgba(0,0,0,0.22)]"
+                  />
+                </div>
+
+                {/* 4 Independent Layer PNGs aligned to the exact same coordinate space */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{ transformStyle: "preserve-3d" }}
                 >
                   {LAMINATE_LAYERS.map((layer, idx) => {
-                    const isFocused = focusedIdx === idx;
-                    const isHovered = hoveredIdx === idx;
-                    const isAnyHovered = hoveredIdx !== null;
-                    const shouldExpand = isExploded || isAnyHovered;
-                    const spreadX = shouldExpand ? (idx - 1.5) * 46 : (idx - 1.5) * 4;
-                    const spreadY = shouldExpand ? (idx - 1.5) * -10 : (idx - 1.5) * 2;
-                    const hoverLift = isHovered ? -14 : 0;
-
+                    const isSelected = activeIdx === idx;
                     return (
-                      <motion.button
+                      <div
                         key={layer.id}
-                        type="button"
-                        onClick={() => setActiveIdx(idx)}
-                        onMouseEnter={() => {
-                          setHoveredIdx(idx);
-                          setActiveIdx(idx);
-                        }}
-                        onMouseLeave={() => setHoveredIdx(null)}
-                        aria-label={`Inspect ${layer.name}`}
-                        animate={{
-                          x: spreadX,
-                          y: spreadY + hoverLift,
-                          scale: isHovered ? 1.08 : isFocused ? 1.02 : isAnyHovered ? 0.94 : 0.98,
-                          opacity: isHovered ? 1 : isAnyHovered ? 0.55 : isFocused ? 1 : isExploded ? 0.85 : 0.95,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 260,
-                          damping: 24,
+                        ref={(el) => {
+                          layerRefs.current[idx] = el;
                         }}
                         style={{
-                          zIndex: isHovered ? 60 : isFocused ? 50 : 40 - idx * 5,
+                          zIndex: 40 - idx * 5,
                           transformStyle: "preserve-3d",
+                          opacity: 0,
                         }}
-                        className="absolute h-60 w-40 sm:h-68 sm:w-48 cursor-pointer focus:outline-none"
+                        className="absolute inset-0 will-change-transform"
                       >
-                        <div
-                          className={`relative h-full w-full overflow-hidden rounded-[3px] border p-4 sm:p-5 transition-all duration-300 ${
-                            layer.planeStyle
-                          } ${
-                            isHovered
-                              ? "ring-2 ring-trinity-orange ring-offset-2 ring-offset-[#1D1C1C]"
-                              : isFocused
-                                ? "ring-2 ring-trinity-orange/80 ring-offset-2 ring-offset-[#1D1C1C]"
-                                : ""
+                        <img
+                          src={layer.asset}
+                          alt={layer.name}
+                          className={`h-full w-full object-contain scale-[1.85] transition-[filter] duration-300 ${
+                            isSelected
+                              ? "drop-shadow-[0_24px_32px_rgba(234,36,39,0.26)]"
+                              : "drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)]"
                           }`}
-                          style={{
-                            clipPath:
-                              "polygon(0% 0%, 100% 0%, 100% 14%, 96.5% 15.5%, 100% 17%, 100% 100%, 0% 100%, 0% 17%, 3.5% 15.5%, 0% 14%)",
-                            transform: shouldExpand
-                              ? "rotateY(-16deg) rotateX(4deg)"
-                              : "rotateY(-4deg) rotateX(0deg)",
-                            boxShadow: isHovered
-                              ? `0 28px 50px -12px rgba(0,0,0,0.85), 0 0 36px 0px ${layer.glowColor}`
-                              : isFocused
-                                ? `0 20px 38px -12px rgba(0,0,0,0.75), 0 0 24px -4px ${layer.glowColor}`
-                                : "0 14px 26px -14px rgba(0,0,0,0.7)",
-                            transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
-                          }}
-                        >
-                          {/* Realistic 4-side crimped heat-seal border */}
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 border-[6px] border-black/15"
-                            style={{
-                              backgroundImage:
-                                "repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 4px)",
-                              maskImage:
-                                "linear-gradient(#fff 0 0), linear-gradient(#fff 0 0)",
-                              maskClip: "border-box, content-box",
-                              maskComposite: "exclude",
-                              padding: "6px",
-                            }}
-                          />
-                          {/* Soft pouch pillow highlight & bottom gusset shadow */}
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-2 rounded-[2px] bg-gradient-to-br from-white/15 via-transparent to-black/25"
-                          />
-                          {/* Specular film sheen on active/hovered layer */}
-                          {isFocused && (
-                            <motion.div
-                              aria-hidden="true"
-                              initial={{ x: "-100%" }}
-                              animate={{ x: "180%" }}
-                              transition={{
-                                duration: 1.6,
-                                repeat: Infinity,
-                                repeatDelay: 1.8,
-                                ease: "easeInOut",
-                              }}
-                              className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                            />
-                          )}
-
-                          {/* Corner registration marks */}
-                          <div className="flex items-start justify-between">
-                            <span className="font-stat text-[10px] font-bold uppercase tracking-widest opacity-80">
-                              {layer.code}
-                            </span>
-                            <span className="font-stat text-[10px] font-semibold uppercase tracking-wider opacity-75">
-                              {layer.material}
-                            </span>
-                          </div>
-
-                          <div className="mt-8 text-left">
-                            <div className="font-display text-sm sm:text-base font-bold leading-tight">
-                              {layer.shortName}
-                            </div>
-                            <div className="mt-0.5 font-stat text-[10px] opacity-75">
-                              {layer.metric}
-                            </div>
-                          </div>
-                        </div>
-                      </motion.button>
+                        />
+                      </div>
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
 
-              {/* Stage Bottom HUD: Active / Hovered Layer Full Details */}
-              <div className="relative z-20 rounded-2xl border border-white/10 bg-white/[0.05] p-4 sm:p-5 backdrop-blur-md">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeLayer.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-2.5"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                      <div>
-                        <div className="font-stat text-[10px] font-bold uppercase tracking-widest text-trinity-orange">
-                          {activeLayer.code} · {hoveredIdx !== null ? "Inspecting" : "Selected"}
-                        </div>
-                        <div className="mt-0.5 font-display text-sm font-bold text-white">
-                          {activeLayer.name}
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="font-stat text-[10px] uppercase tracking-wider text-white/50">
-                          Structure Gauge
-                        </div>
-                        <div className="mt-0.5 font-stat text-xs font-semibold text-white">
-                          {activeLayer.material}
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="font-stat text-[10px] uppercase tracking-wider text-white/50">
-                          Protection Target
-                        </div>
-                        <div className="mt-0.5 font-stat text-xs font-semibold text-trinity-orange">
-                          {activeLayer.shieldTarget}
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="border-t border-white/10 pt-2.5 text-xs leading-relaxed text-white/75">
-                      {activeLayer.detail}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
+              {/* Connecting Indicator & Live Layer Info Strip */}
+              <div className="relative z-10 mt-6 w-full border-t border-white/10 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      activeLayer ? "bg-trinity-red animate-pulse" : "bg-trinity-orange/70"
+                    }`}
+                  />
+                  <span className="font-stat text-xs font-bold uppercase tracking-wider text-white">
+                    {activeLayer
+                      ? `${activeLayer.code} · ${activeLayer.name}`
+                      : "Assembled 4-Ply Pouch"}
+                  </span>
+                </div>
+                <span className="text-xs font-medium text-white/65">
+                  {activeLayer
+                    ? `${activeLayer.material} — ${activeLayer.benefit}`
+                    : "Hover or tap any layer on the left to inspect"}
+                </span>
               </div>
             </div>
           </div>

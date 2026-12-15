@@ -22,6 +22,7 @@ import {
 import { TrinityRadialHero } from "@/components/hero/trinity-radial-hero";
 // import { TrinityCinematicHero } from "@/components/hero/trinity-cinematic-hero";
 import { EngineeredFromWithin } from "@/components/sections/engineered-from-within";
+import { SmartFactoryProcess } from "@/components/sections/smart-factory-process";
 import { CategoryIcon, FormatIcon } from "@/components/icons/trinity-icons";
 import { useGlobalModals } from "@/components/modals/global-modals-provider";
 
@@ -100,10 +101,11 @@ export default function HomePage() {
       </div>
 
       {/* 3. ABOUT US & SMART FACTORY PREVIEW */}
-      <section id="about" className="border-b border-trinity-border bg-white py-16 sm:py-24">
+      <section id="about" className="bg-white pt-16 sm:pt-24 pb-10 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left: Editorial Story & Smart Factory Capabilities */}
+            <div className="lg:col-span-6">
               <div className="flex items-center gap-3 mb-4">
                 <span className="h-7 w-[2px] bg-trinity-orange" />
                 <h2 className="font-display text-3xl sm:text-4xl tracking-tight">
@@ -112,11 +114,11 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <p className="text-base sm:text-lg font-bold text-trinity-charcoal">
+              <blockquote className="border-l-2 border-trinity-red pl-4 text-lg sm:text-xl font-bold text-trinity-charcoal leading-snug">
                 If your packaging fails, your brand pays!
-              </p>
+              </blockquote>
 
-              <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-trinity-charcoal/80">
+              <div className="mt-5 space-y-4 text-sm sm:text-base leading-relaxed text-trinity-charcoal/80">
                 <p>
                   Most packaging looks good in the factory. The real test happens after it leaves.
                   Through transportation, storage, handling, and changing climate conditions,
@@ -131,18 +133,39 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-lg border border-trinity-border bg-trinity-surface px-3.5 py-2 text-xs font-semibold text-trinity-charcoal">
-                  <Cpu className="h-4 w-4 text-trinity-red" strokeWidth={1.6} />
-                  AI-Driven Planning
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-lg border border-trinity-border bg-trinity-surface px-3.5 py-2 text-xs font-semibold text-trinity-charcoal">
-                  <ShieldCheck className="h-4 w-4 text-trinity-red" strokeWidth={1.6} />
-                  IoT Zero-Defect Batch Tracking
-                </span>
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex items-center gap-3 rounded-xl border border-trinity-border bg-trinity-surface/70 p-3.5">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-trinity-border text-trinity-red shadow-xs">
+                    <Cpu className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <div className="font-display text-xs font-bold text-trinity-charcoal">
+                      AI-Driven Planning
+                    </div>
+                    <div className="text-[11px] text-trinity-charcoal/65">
+                      Faster speed-to-market
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 rounded-xl border border-trinity-border bg-trinity-surface/70 p-3.5">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-trinity-border text-trinity-red shadow-xs">
+                    <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <div className="font-display text-xs font-bold text-trinity-charcoal">
+                      IoT Batch Tracking
+                    </div>
+                    <div className="text-[11px] text-trinity-charcoal/65">
+                      Zero-defect traceability
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-trinity-red hover:underline"
+                  className="inline-flex items-center gap-2 rounded-lg bg-trinity-charcoal px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-trinity-red"
                 >
                   Read Full Smart Factory Story
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -150,29 +173,55 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl border border-trinity-border bg-trinity-surface/60 p-6 sm:p-8">
-              <div className="text-xs font-bold uppercase tracking-widest text-trinity-red mb-4">
-                Our Promise
-              </div>
-              <div className="divide-y divide-trinity-border">
-                {BRAND_PROMISES.map((promise) => (
-                  <div key={promise.id} className="promise-item py-4 first:pt-0 last:pb-0">
-                    <h3 className="font-display text-base font-bold text-trinity-charcoal">
-                      {promise.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-trinity-charcoal/85">
-                      {promise.description}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-trinity-charcoal/65">
-                      {promise.detail}
-                    </p>
-                  </div>
-                ))}
+            {/* Right: Dark Industrial "Our Promise" Card */}
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-trinity-charcoal p-6 sm:p-8 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/[0.05] blur-3xl"
+                />
+                <div className="relative z-10 flex items-center justify-between mb-6">
+                  <span className="font-stat text-xs font-bold uppercase tracking-[0.18em] text-trinity-orange">
+                    Our Promise
+                  </span>
+                  <span className="font-stat text-[11px] font-medium text-white/50">
+                    3-Pillar Standard
+                  </span>
+                </div>
+
+                <div className="relative z-10 space-y-4">
+                  {BRAND_PROMISES.map((promise, idx) => (
+                    <div
+                      key={promise.id}
+                      className="promise-item rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 transition-colors hover:border-trinity-orange/40"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <span className="font-stat text-sm font-bold text-trinity-red pt-0.5">
+                          0{idx + 1}
+                        </span>
+                        <div>
+                          <h3 className="font-display text-base font-bold text-white">
+                            {promise.title}
+                          </h3>
+                          <p className="mt-1 text-xs sm:text-sm font-medium text-white/85">
+                            {promise.description}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-white/60">
+                            {promise.detail}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* 3B. SMART FACTORY 6-STEP MANUFACTURING PROCESS */}
+      <SmartFactoryProcess />
 
       {/* 4. 3D ISOMETRIC LAMINATE ARCHITECTURE EXPLORER */}
       <EngineeredFromWithin />
