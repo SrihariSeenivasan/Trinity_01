@@ -23,6 +23,13 @@ export function TrinityRadialHero() {
   const { openProductModal, openConfiguratorModal } = useGlobalModals();
 
   useEffect(() => {
+    PACKAGING_CATEGORIES.forEach((cat) => {
+      const img = new Image();
+      img.src = cat.image;
+    });
+  }, []);
+
+  useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % PACKAGING_CATEGORIES.length);
@@ -31,19 +38,16 @@ export function TrinityRadialHero() {
   }, [isPaused]);
 
   const activeCategory = PACKAGING_CATEGORIES[activeIdx];
-  const tech0 = activeCategory.techStack[0];
-  const tech1 = activeCategory.techStack[1];
-  const tech2 = activeCategory.techStack[2];
   const isLongTitle = activeCategory.titleLight.length > 13;
 
   return (
-    <section className="relative overflow-hidden bg-[#1D1C1C] text-white py-3 sm:py-4 lg:py-3.5 lg:h-[calc(100svh-116px)] lg:min-h-[540px] lg:max-h-[860px] flex flex-col justify-between">
-      {/* Subtle Signature Wave & Ambient Trinity Charcoal/Orange/Red Spotlight */}
-      <TrinityWave variant="hero" className="absolute inset-0 h-full w-full opacity-20" />
+    <section className="relative overflow-hidden bg-trinity-charcoal-deep text-white py-3 sm:py-4 lg:py-3.5 lg:h-[calc(100svh-116px)] lg:min-h-[540px] lg:max-h-[860px] flex flex-col justify-between">
+      {/* Background Spotlight + Signature Wave Lines strictly behind watermark, product, and text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(245,145,33,0.14)_0%,rgba(234,36,39,0.08)_28%,rgba(29,28,28,0.92)_68%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(245,145,33,0.16)_0%,rgba(234,36,39,0.09)_32%,rgba(34,33,33,0.96)_72%)]"
       />
+      <TrinityWave variant="hero" className="absolute inset-0 z-[1] h-full w-full -translate-y-6 opacity-65" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between gap-2 lg:gap-1">
         {/* Top Micro Bar — Type names only, no numbers */}
@@ -113,14 +117,14 @@ export function TrinityRadialHero() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none z-0"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="sync">
               <motion.div
                 key={`watermark-${activeCategory.id}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col items-center justify-center text-center leading-[0.9] tracking-[0.04em] uppercase font-stat font-extrabold w-full px-2"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.02 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 flex flex-col items-center justify-center text-center leading-[0.9] tracking-[0.04em] uppercase font-stat font-extrabold w-full px-2"
               >
                 <span
                   className={`block whitespace-nowrap bg-gradient-to-b from-white/[0.12] via-white/[0.05] to-transparent bg-clip-text text-transparent ${
@@ -138,7 +142,7 @@ export function TrinityRadialHero() {
             </AnimatePresence>
           </div>
 
-          {/* Center Stage: Big Standalone Product PNG + Clean Inline Spec Strip */}
+          {/* Center Stage: Big Standalone Product PNG */}
           <div className="relative z-10 w-full flex-1 min-h-0 flex flex-col items-center justify-center">
             {/* Center BIG Standalone Product PNG — fills the hero stage */}
             <div
@@ -164,39 +168,19 @@ export function TrinityRadialHero() {
                 className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-6 w-[62%] rounded-full bg-black/75 blur-xl"
               />
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="sync">
                 <motion.img
                   key={activeCategory.id}
                   src={activeCategory.image}
                   alt={activeCategory.imageAlt}
-                  initial={{ opacity: 0, scale: 0.9, y: 14 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.93, y: -12 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                  className="relative z-10 h-full max-h-[clamp(240px,48svh,460px)] w-auto max-w-full object-contain drop-shadow-[0_26px_34px_rgba(0,0,0,0.82)] transition-transform duration-300 group-hover:scale-[1.03]"
+                  initial={{ opacity: 0, scale: 0.94, y: 14, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, scale: 0.95, y: -12, filter: "blur(4px)" }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 m-auto z-10 h-full max-h-[clamp(240px,48svh,460px)] w-auto max-w-full object-contain drop-shadow-[0_26px_34px_rgba(0,0,0,0.82)] transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </AnimatePresence>
             </div>
-
-            {/* Clean Sample Spec Strip (inline beneath product, no floating boxes) */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`specs-${activeCategory.id}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-2 shrink-0 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 px-2 text-center font-stat text-[11px] sm:text-xs font-medium tracking-wide text-white/70"
-              >
-                <span>{tech0.title}</span>
-                <span className="h-1 w-1 rounded-full bg-trinity-orange" aria-hidden="true" />
-                <span>{tech1.title}</span>
-                <span className="h-1 w-1 rounded-full bg-trinity-red" aria-hidden="true" />
-                <span>{tech2.title}</span>
-                <span className="h-1 w-1 rounded-full bg-trinity-orange" aria-hidden="true" />
-                <span className="text-trinity-orange">{activeCategory.keyMetric.value}</span>
-              </motion.div>
-            </AnimatePresence>
           </div>
         </div>
 

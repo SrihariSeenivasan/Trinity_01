@@ -60,7 +60,8 @@ export function TrinityWave({ className = "", variant = "hero" }: TrinityWavePro
       return { d, t };
     }
 
-    const d = `M -60 ${540 - offset * 1.1} C 260 ${440 - offset * 0.9}, 420 ${640 - offset * 1.1}, 690 ${430 - offset * 0.85} C 920 ${260 - offset * 0.7}, 1110 ${370 - offset * 1.05}, 1320 ${140 - offset * 0.6} C 1420 ${30 - offset * 0.4}, 1520 ${90 - offset * 0.5}, 1620 ${-20}`;
+    // Sweep low beneath the center watermark/product and rise cleanly along the far-right edge
+    const d = `M -60 ${490 - offset * 0.85} C 240 ${430 - offset * 0.75}, 480 ${585 - offset * 0.6}, 760 ${560 - offset * 0.55} C 1020 ${540 - offset * 0.6}, 1240 ${460 - offset * 0.85}, 1480 ${220 - offset * 0.75} L 1600 ${120 - offset * 0.6}`;
     return { d, t };
   });
 

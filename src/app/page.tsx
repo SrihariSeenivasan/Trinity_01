@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,6 +20,8 @@ import {
   PACKAGING_CATEGORIES,
 } from "@/data/packaging";
 import { TrinityRadialHero } from "@/components/hero/trinity-radial-hero";
+// import { TrinityCinematicHero } from "@/components/hero/trinity-cinematic-hero";
+import { EngineeredFromWithin } from "@/components/sections/engineered-from-within";
 import { CategoryIcon, FormatIcon } from "@/components/icons/trinity-icons";
 import { useGlobalModals } from "@/components/modals/global-modals-provider";
 
@@ -35,48 +37,11 @@ const MARQUEE_ITEMS = [
   "HIGH-SPEED FFS LINE TUNED",
 ];
 
-const LAMINATE_STACK_PREVIEW = [
-  {
-    code: "LAYER 01",
-    name: "High-Definition Outer Print Film",
-    detail: "PET / BOPP surface or reverse print with scratch-resistant matte or gloss finish.",
-    accent: "bg-trinity-charcoal text-white",
-  },
-  {
-    code: "LAYER 02",
-    name: "Metalised / High-Barrier Core",
-    detail: "Blocks oxygen, moisture vapour, UV light, and volatile fragrance or chemical migration.",
-    accent: "bg-trinity-red text-white",
-  },
-  {
-    code: "LAYER 03",
-    name: "Specialised Lamination Bond",
-    detail: "Solvent or solventless PU bonding engineered to resist oils, surfactants, and heat.",
-    accent: "bg-trinity-orange text-trinity-charcoal",
-  },
-  {
-    code: "LAYER 04",
-    name: "Engineered Inner Sealant",
-    detail: "High-metallocene LDPE / LLDPE tuned for drop impact, puncture resistance, and FFS seals.",
-    accent: "bg-trinity-surface text-trinity-charcoal border border-trinity-border",
-  },
-];
-
 export default function HomePage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
-  const layerSectionRef = useRef<HTMLDivElement | null>(null);
-
-  const [activeLayerPreview, setActiveLayerPreview] = useState(0);
 
   const { openProductModal, openConfiguratorModal, openConsultationModal } =
     useGlobalModals();
-
-  // Scroll-linked parallax for the Laminate Architecture section
-  const { scrollYProgress } = useScroll({
-    target: layerSectionRef,
-    offset: ["start end", "end start"],
-  });
-  const layerSpread = useTransform(scrollYProgress, [0.1, 0.55], [0, 14]);
 
   // GSAP Entrance & ScrollTrigger Animations
   useEffect(() => {
@@ -113,8 +78,11 @@ export default function HomePage() {
 
   return (
     <div ref={pageRef} className="bg-white text-trinity-charcoal">
-      {/* 1. HERO SECTION — Radial HUD Centerpiece + Trinity Colors */}
+      {/* 1. HERO SECTION — Design 1: Radial HUD Centerpiece (Active) */}
       <TrinityRadialHero />
+
+      {/* 1. HERO SECTION — Design 2: Cinematic Scroll-Scrubbed Orbital Showcase (Commented) */}
+      {/* <TrinityCinematicHero /> */}
 
       {/* 2. INFINITE ENGINEERING MARQUEE */}
       <div className="overflow-hidden border-y border-white/10 bg-[#222121] py-3.5 text-white">
@@ -206,67 +174,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. SCROLL-LINKED LAMINATE ARCHITECTURE EXPLORER */}
-      <section
-        ref={layerSectionRef}
-        className="border-b border-trinity-border bg-white py-16 sm:py-24 overflow-hidden"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-7 w-[2px] bg-trinity-orange" />
-                <h2 className="font-display text-2xl sm:text-3xl tracking-tight">
-                  <span className="font-light text-trinity-charcoal">ENGINEERED </span>
-                  <span className="font-bold text-trinity-red">FROM WITHIN</span>
-                </h2>
-              </div>
-              <p className="text-sm sm:text-base leading-relaxed text-trinity-charcoal/80">
-                Every Trinity structure is purpose-built from outer print clarity to inner sealant
-                toughness. Click or scroll through our 4-layer engineering stack.
-              </p>
-
-              <div className="mt-6 rounded-xl border border-trinity-border bg-trinity-surface/60 p-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-trinity-red">
-                  {LAMINATE_STACK_PREVIEW[activeLayerPreview].code}
-                </div>
-                <div className="mt-1 font-display text-base font-bold text-trinity-charcoal">
-                  {LAMINATE_STACK_PREVIEW[activeLayerPreview].name}
-                </div>
-                <p className="mt-1 text-xs sm:text-sm text-trinity-charcoal/75">
-                  {LAMINATE_STACK_PREVIEW[activeLayerPreview].detail}
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-3">
-              {LAMINATE_STACK_PREVIEW.map((layer, idx) => {
-                const isSelected = activeLayerPreview === idx;
-                return (
-                  <motion.button
-                    key={layer.code}
-                    type="button"
-                    style={{ y: idx === 0 ? 0 : layerSpread }}
-                    whileHover={{ x: 6 }}
-                    onClick={() => setActiveLayerPreview(idx)}
-                    className={`w-full flex items-center justify-between gap-4 rounded-xl p-4 sm:p-5 text-left transition-shadow cursor-pointer ${
-                      layer.accent
-                    } ${isSelected ? "ring-2 ring-trinity-red ring-offset-2 shadow-lg" : "shadow-sm"}`}
-                  >
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">
-                        {layer.code}
-                      </span>
-                      <div className="font-display text-sm sm:text-base font-bold">{layer.name}</div>
-                    </div>
-                    <Layers className="h-5 w-5 shrink-0 opacity-80" strokeWidth={1.5} />
-                  </motion.button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 4. 3D ISOMETRIC LAMINATE ARCHITECTURE EXPLORER */}
+      <EngineeredFromWithin />
 
       {/* 5. WHAT WE OFFER — ALL 7 CATEGORIES + CUSTOM PACKAGING MODAL TRIGGERS */}
       <section id="solutions" className="bg-trinity-surface/50 py-16 sm:py-24">
