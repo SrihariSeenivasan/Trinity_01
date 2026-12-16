@@ -69,16 +69,7 @@ export function SiteHeader() {
 
         {/* Action Buttons */}
         <div className="hidden sm:flex items-center gap-2.5">
-          <motion.button
-            type="button"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => openConfiguratorModal(null)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-trinity-border bg-trinity-surface px-3.5 py-2 text-xs font-semibold text-trinity-charcoal transition-colors hover:border-trinity-charcoal cursor-pointer"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 text-trinity-red" />
-            Configure Pouch
-          </motion.button>
+          
           <motion.button
             type="button"
             whileHover={{ y: -1 }}
@@ -131,16 +122,7 @@ export function SiteHeader() {
                 );
               })}
               <div className="grid grid-cols-2 gap-2 pt-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    openConfiguratorModal(null);
-                  }}
-                  className="rounded-lg border border-trinity-border bg-trinity-surface px-3 py-2.5 text-xs font-semibold text-trinity-charcoal cursor-pointer"
-                >
-                  Configure Pouch
-                </button>
+                
                 <button
                   type="button"
                   onClick={() => {
