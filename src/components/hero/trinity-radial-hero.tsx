@@ -41,11 +41,11 @@ export function TrinityRadialHero() {
   const isLongTitle = activeCategory.titleLight.length > 13;
 
   return (
-    <section className="relative overflow-hidden bg-trinity-charcoal-deep text-white py-3 sm:py-4 lg:py-3.5 lg:h-[calc(100svh-116px)] lg:min-h-[540px] lg:max-h-[860px] flex flex-col justify-between">
+    <section className="relative overflow-hidden bg-trinity-charcoal text-white py-3 sm:py-4 lg:py-3.5 lg:h-[calc(100svh-116px)] lg:min-h-[540px] lg:max-h-[860px] flex flex-col justify-between">
       {/* Background Spotlight + Signature Wave Lines strictly behind watermark, product, and text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(245,145,33,0.16)_0%,rgba(234,36,39,0.09)_32%,rgba(34,33,33,0.96)_72%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.07)_0%,rgba(45,44,44,0.98)_68%)]"
       />
       <TrinityWave variant="hero" className="absolute inset-0 z-[1] h-full w-full -translate-y-6 opacity-65" />
 
@@ -158,10 +158,10 @@ export function TrinityRadialHero() {
               aria-label={`Inspect ${activeCategory.titleLight} ${activeCategory.titleBold} engineering details`}
               className="relative flex flex-1 min-h-[240px] sm:min-h-[300px] max-h-[480px] w-full max-w-[440px] sm:max-w-[580px] lg:max-w-[700px] items-center justify-center cursor-pointer group"
             >
-              {/* Soft ground shadow & warm Trinity halo behind the product alone */}
+              {/* Soft ground shadow & clean neutral halo behind the product alone */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[75%] w-[75%] rounded-full bg-gradient-to-tr from-trinity-orange/18 via-trinity-red/12 to-transparent blur-3xl transition-transform duration-500 group-hover:scale-110"
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[75%] w-[75%] rounded-full bg-white/[0.06] blur-3xl transition-transform duration-500 group-hover:scale-110"
               />
               <div
                 aria-hidden="true"
