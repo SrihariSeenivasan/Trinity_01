@@ -24,7 +24,7 @@ export function SiteFooter() {
                 className="h-10 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm font-medium text-trinity-orange">{BRAND_CONTACT.tagline}</p>
+            <p className="text-sm font-medium text-white/90">{BRAND_CONTACT.tagline}</p>
             <p className="text-xs leading-relaxed text-white/70 max-w-xs">
               Advanced printing, solvent & solventless lamination, AI-driven planning, and
               IoT-enabled zero-defect batch tracking from Chennai to global supply chains.

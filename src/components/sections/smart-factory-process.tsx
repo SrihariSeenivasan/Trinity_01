@@ -1,201 +1,272 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
-interface ProcessStep {
+interface Chapter {
   id: string;
   label: string;
   title: string;
+  story: string;
   description: string;
+  specs: string[];
   image: string;
 }
 
-const PROCESS_STEPS: ProcessStep[] = [
+const CHAPTERS: Chapter[] = [
   {
     id: "unwinding",
     label: "Unwinding",
     title: "Precision unwinding",
+    story:
+      "Every pouch starts as a multi-layer laminated film roll, held under constant tension so the material reaches the line flat and calm.",
     description:
       "Multi-layer laminated film rolls are tension-controlled and aligned for zero-wrinkle feeding.",
+    specs: ["Tension held within ±2%", "Zero-wrinkle feeding"],
     image: "/assets/packingAbout/Step-by-Step-Manufacturing1.webp",
   },
   {
     id: "forming",
     label: "Forming",
     title: "Gusset & web forming",
+    story:
+      "The film is folded and registered with micron-level precision, shaping the geometry that will define each pouch.",
     description:
       "Film webs are folded and registered with micron-level accuracy to form the pouch geometry.",
+    specs: ["Micron-level registration", "Consistent gusset geometry"],
     image: "/assets/packingAbout/Step-by-Step-Manufacturing2.webp",
   },
   {
     id: "production",
     label: "Production",
     title: "High-speed FFS production",
+    story:
+      "At full speed, the line runs on planned parameters, keeping every batch consistent from the first pouch to the last.",
     description:
       "AI-planned line parameters maintain consistent speed, registration, and batch traceability.",
+    specs: ["AI-planned line parameters", "Batch traceability"],
     image: "/assets/packingAbout/Step-by-Step-Manufacturing3.webp",
   },
   {
     id: "sealing",
     label: "Sealing",
     title: "Thermal & ultrasonic sealing",
+    story:
+      "Sealant layers are welded under calibrated pressure, so every seam holds and every pouch stays sealed.",
     description:
       "High-metallocene sealant layers are welded under calibrated pressure for leak-proof integrity.",
+    specs: ["High-metallocene sealant", "Calibrated pressure"],
     image: "/assets/packingAbout/Step-by-Step-Manufacturing4.webp",
   },
   {
     id: "shaping",
     label: "Shaping",
     title: "Pouch shaping",
-    description:
-      "Pouches are shaped into their final stand-up form.",
+    story:
+      "Flat pouches take their final form here, standing upright and ready to present the product on shelf.",
+    description: "Pouches are shaped into their final stand-up form.",
+    specs: ["Stand-up final form"],
     image: "/assets/packingAbout/Step-by-Step-Manufacturing5.webp",
   },
   {
     id: "packing",
     label: "Packing",
     title: "IoT-verified packing",
+    story:
+      "Before dispatch, each batch is inspected automatically and tagged with IoT data, so its full history travels with it.",
     description:
       "Finished pouches undergo automated inspection and IoT batch tagging before dispatch.",
+    specs: ["Automated inspection", "IoT batch tagging"],
     image: "/assets/packingAbout/Step-by-Step-Manufacturing6.webp",
   },
 ];
 
-export function SmartFactoryProcess() {
-  const [activeStep, setActiveStep] = useState(4); // Default to Step 5 (Shaping) or 0
-  const current = PROCESS_STEPS[activeStep];
-  const progressPct = ((activeStep + 1) / PROCESS_STEPS.length) * 100;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-  const handlePrev = () =>
-    setActiveStep((prev) => (prev - 1 + PROCESS_STEPS.length) % PROCESS_STEPS.length);
-  const handleNext = () =>
-    setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+export function SmartFactoryProcess() {
+  const [active, setActive] = useState(0);
+  const storyRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: storyRef,
+    offset: ["start center", "end center"],
+  });
+  const lineScale = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  const activeChapter = CHAPTERS[active];
 
   return (
-    <section className="border-b border-trinity-border bg-white pb-16 sm:pb-24 pt-4">
+    <section
+      className="border-b border-white/10 bg-[#2D2C2C] py-14 sm:py-20 text-white"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
+        backgroundSize: "32px 32px",
+      }}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Top 6-Step Timeline Stepper */}
-        <div className="relative mb-8 sm:mb-10">
-          {/* Background Track */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[8%] right-[8%] top-2.5 h-[2px] bg-trinity-border"
-          />
-          {/* Active Red Progress Track */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[8%] top-2.5 h-[2px] bg-trinity-red transition-all duration-300"
-            style={{
-              width: `${(activeStep / (PROCESS_STEPS.length - 1)) * 84}%`,
-            }}
-          />
+        {/* Main 2-Column Grid: Sticky Header + Image (Left 5/12) + Stages (Right 7/12) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Sticky Desktop Left Column (Header + Image Frame) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+            <header className="mb-6 lg:mb-8">
+              <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#F59121]">
+                Inside the Smart Factory
+              </p>
+              <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+                From raw laminate to sealed pouch, traced at every step.
+              </h2>
+            </header>
 
-          <div className="relative z-10 grid grid-cols-6 gap-1">
-            {PROCESS_STEPS.map((step, idx) => {
-              const isCompleted = idx < activeStep;
-              const isActive = idx === activeStep;
-              return (
-                <button
-                  key={step.id}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
-                >
-                  <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all duration-300 ${
-                      isActive
-                        ? "border-trinity-red bg-white ring-4 ring-trinity-red/15 scale-110"
-                        : isCompleted
-                          ? "border-trinity-red bg-trinity-red"
-                          : "border-trinity-border bg-white group-hover:border-trinity-charcoal/40"
-                    }`}
-                  />
-                  <span
-                    className={`mt-2.5 text-[10px] sm:text-xs font-medium transition-colors ${
-                      isActive
-                        ? "font-bold text-trinity-charcoal"
-                        : "text-trinity-charcoal/55 group-hover:text-trinity-charcoal"
-                    }`}
+            <div className="hidden lg:block">
+              <div className="relative aspect-[4/3] max-h-[55vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#242323]">
+              <AnimatePresence mode="sync" initial={false}>
+                <motion.img
+                  key={activeChapter.id}
+                  src={activeChapter.image}
+                  alt={activeChapter.title}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
+
+            {/* Compact "Now in" label & 0X / 06 counter */}
+            <div className="mt-3 flex items-center justify-between text-xs text-white/60">
+              <span>
+                Now in{" "}
+                <strong className="font-semibold text-white">
+                  {activeChapter.label}
+                </strong>
+              </span>
+              <span className="font-mono tabular-nums text-white/60">
+                0{active + 1} / 0{CHAPTERS.length}
+              </span>
+            </div>
+            </div>
+          </div>
+
+          {/* Right Column: 6 Stages with Vertical Timeline Rail */}
+          <div ref={storyRef} className="lg:col-span-7 relative pl-7 sm:pl-9">
+            {/* Vertical Track */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-4 left-[5px] top-4 w-[2px] bg-white/15"
+            />
+            <motion.div
+              aria-hidden="true"
+              style={{ scaleY: reduceMotion ? 1 : lineScale, originY: 0 }}
+              className="absolute bottom-4 left-[5px] top-4 w-[2px] bg-[#EA2427]"
+            />
+
+            <div className="space-y-8 lg:space-y-10">
+              {CHAPTERS.map((c, i) => {
+                const isActive = i === active;
+                return (
+                  <motion.article
+                    key={c.id}
+                    id={`chapter-${c.id}`}
+                    initial={
+                      reduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.35 }}
+                    onViewportEnter={() => setActive(i)}
+                    transition={{
+                      duration: reduceMotion ? 0 : 0.5,
+                      ease: EASE,
+                    }}
+                    className="relative py-4 lg:py-6 flex flex-col justify-center scroll-mt-32"
                   >
-                    {step.label}
-                  </span>
-                </button>
-              );
-            })}
+                    {/* Rail Node: sits on the vertical line, outside text column */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-7 sm:-left-9 top-6 lg:top-8 h-3 w-3 rounded-full border-2 transition-colors duration-300 ${
+                        isActive
+                          ? "border-[#EA2427] bg-[#EA2427]"
+                          : "border-white/30 bg-[#2D2C2C]"
+                      }`}
+                    />
+
+                    {/* Mobile / Tablet Image (< lg) */}
+                    <div className="mb-4 lg:hidden overflow-hidden rounded-xl border border-white/10 bg-[#242323]">
+                      <img
+                        src={c.image}
+                        alt={c.title}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </div>
+
+                    {/* Stage Number & Label */}
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`font-display text-xs font-bold tabular-nums ${
+                          isActive ? "text-[#F59121]" : "text-white/50"
+                        }`}
+                      >
+                        0{i + 1}
+                      </span>
+                      <span className="h-px w-8 bg-white/20" />
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+                        {c.label}
+                      </span>
+                    </div>
+
+                    {/* Heading & Body */}
+                    <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-xl text-sm sm:text-base leading-relaxed text-white/80">
+                      {c.story}
+                    </p>
+                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-white/60">
+                      {c.description}
+                    </p>
+
+                    {/* Specs */}
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {c.specs.map((spec) => (
+                        <li
+                          key={spec}
+                          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#EA2427]" />
+                          {spec}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.article>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Main Interactive Split Card */}
-        <div className="overflow-hidden rounded-2xl border border-trinity-border bg-white shadow-[0_20px_50px_-24px_rgba(45,44,44,0.14)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Left: Manufacturing Image */}
-            <div className="lg:col-span-7 relative min-h-[240px] sm:min-h-[340px] bg-trinity-surface overflow-hidden">
-              <img
-                key={current.id}
-                src={current.image}
-                alt={current.title}
-                className="h-full w-full object-cover transition-opacity duration-300"
-              />
-            </div>
-
-            {/* Right: Step Details & Controls */}
-            <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-10">
-              <div>
-                <div className="font-stat text-xs font-bold uppercase tracking-wider text-trinity-red">
-                  Step {activeStep + 1} of {PROCESS_STEPS.length}
-                </div>
-                <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-trinity-charcoal tracking-tight">
-                  {current.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-trinity-charcoal/70">
-                  {current.description}
-                </p>
-              </div>
-
-              <div className="mt-8">
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    aria-label="Previous step"
-                    onClick={handlePrev}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-trinity-border bg-white text-trinity-charcoal transition-colors hover:border-trinity-charcoal cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next step"
-                    onClick={handleNext}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-trinity-red text-white shadow-sm transition-colors hover:bg-[#d31f22] cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-
-                {/* Progress Bar */}
-                <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-trinity-border/70">
-                  <div
-                    className="h-full rounded-full bg-trinity-orange transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Traceability Note & CTA */}
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs sm:text-sm text-trinity-charcoal/70 max-w-md">
-            Every batch is traceable, so any issue can be traced back to its source.
-          </p>
+        {/* Footer CTA */}
+        <div className="mt-10 pt-6 border-t border-white/10 flex justify-start">
           <Link
             href="/about"
-            className="inline-flex items-center justify-center rounded-lg bg-trinity-red px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#d31f22] shrink-0"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#EA2427] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#d31f22]"
           >
             Read the Smart Factory story
+            <ArrowRight className="h-4 w-4 stroke-[1.75]" />
           </Link>
         </div>
       </div>

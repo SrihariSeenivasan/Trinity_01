@@ -23,6 +23,8 @@ import { TrinityRadialHero } from "@/components/hero/trinity-radial-hero";
 // import { TrinityCinematicHero } from "@/components/hero/trinity-cinematic-hero";
 import { EngineeredFromWithin } from "@/components/sections/engineered-from-within";
 import { SmartFactoryProcess } from "@/components/sections/smart-factory-process";
+import { CertifiedQuality } from "@/components/sections/certified-quality";
+import { FormatTurntable } from "@/components/sections/format-turntable";
 import { CategoryIcon, FormatIcon } from "@/components/icons/trinity-icons";
 import { useGlobalModals } from "@/components/modals/global-modals-provider";
 
@@ -93,7 +95,7 @@ export default function HomePage() {
               key={idx}
               className="inline-flex items-center gap-3 font-display text-xs font-semibold tracking-[0.18em] text-white/80 whitespace-nowrap"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-trinity-orange" />
+              <span className="h-1.5 w-1.5 rounded-full bg-trinity-red" />
               {item}
             </span>
           ))}
@@ -101,16 +103,16 @@ export default function HomePage() {
       </div>
 
       {/* 3. ABOUT US & SMART FACTORY PREVIEW */}
-      <section id="about" className="bg-white pt-16 sm:pt-24 pb-10 sm:pb-12">
+      <section id="about" className="bg-white section-padding">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left: Editorial Story & Smart Factory Capabilities */}
             <div className="lg:col-span-6">
               <div className="flex items-center gap-3 mb-4">
-                <span className="h-7 w-[2px] bg-trinity-orange" />
+                <span className="h-7 w-[2px] bg-trinity-red" />
                 <h2 className="font-display text-3xl sm:text-4xl tracking-tight">
-                  <span className="font-light text-trinity-charcoal">ABOUT </span>
-                  <span className="font-bold text-trinity-red">US</span>
+                  <span className="font-semibold text-trinity-charcoal">About </span>
+                  <span className="font-bold text-trinity-red">Us</span>
                 </h2>
               </div>
 
@@ -227,18 +229,18 @@ export default function HomePage() {
       <EngineeredFromWithin />
 
       {/* 5. WHAT WE OFFER — ALL 7 CATEGORIES + CUSTOM PACKAGING MODAL TRIGGERS */}
-      <section id="solutions" className="bg-trinity-surface/50 py-16 sm:py-24">
+      <section id="solutions" className="bg-trinity-surface/50 section-padding">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="flex items-center gap-3">
-              <span className="h-8 w-[2px] bg-trinity-orange" />
+              <span className="h-8 w-[2px] bg-trinity-red" />
               <div>
                 <h2 className="font-display text-3xl sm:text-4xl tracking-tight">
-                  <span className="font-light text-trinity-charcoal">WHAT </span>
-                  <span className="font-bold text-trinity-red">WE OFFER</span>
+                  <span className="font-semibold text-trinity-charcoal">What </span>
+                  <span className="font-bold text-trinity-red">We Offer</span>
                 </h2>
-                <p className="mt-1 text-sm text-trinity-charcoal/70">
-                  Click any category to open its interactive engineering modal, or view all full specs.
+                <p className="mt-1 text-base text-trinity-charcoal/75">
+                  Select any category to inspect its laminate engineering and barrier specs.
                 </p>
               </div>
             </div>
@@ -264,26 +266,23 @@ export default function HomePage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <CategoryIcon id={category.id} className="h-7 w-7 text-trinity-charcoal" />
-                    <span className="rounded bg-trinity-surface px-2 py-0.5 font-display text-[11px] font-semibold text-trinity-charcoal/65">
-                      {category.code}
-                    </span>
                   </div>
 
-                  <div className="my-3 flex h-44 items-center justify-center rounded-xl bg-gradient-to-b from-white to-[#F7F7F6] p-3">
+                  <div className="my-3 flex h-48 items-center justify-center rounded-xl bg-trinity-surface p-5 overflow-hidden">
                     <img
                       src={category.image}
                       alt={category.imageAlt}
-                      className="max-h-36 w-auto object-contain drop-shadow-[0_12px_14px_rgba(45,44,44,0.16)] transition-transform duration-300 group-hover:scale-105"
+                      className="h-36 w-full object-contain drop-shadow-[0_12px_14px_rgba(45,44,44,0.16)] transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
 
-                  <h3 className="mt-3 font-display text-base leading-tight tracking-tight">
-                    <span className="font-light text-trinity-charcoal block">
+                  <h3 className="mt-3 min-h-[2.75rem] font-display text-base leading-snug tracking-tight">
+                    <span className="font-semibold text-trinity-charcoal block">
                       {category.titleLight}
                     </span>
                     <span className="font-bold text-trinity-red block">{category.titleBold}</span>
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-trinity-charcoal/70">
+                  <p className="mt-1.5 min-h-[2.5rem] text-sm text-trinity-charcoal/75 line-clamp-2">
                     {category.subtitle}
                   </p>
                 </div>
@@ -295,7 +294,7 @@ export default function HomePage() {
               </motion.article>
             ))}
 
-            {/* Custom Packaging Card */}
+            {/* Custom Packaging Feature Card */}
             <motion.article
               whileHover={{ y: -6 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
@@ -304,31 +303,28 @@ export default function HomePage() {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <CategoryIcon id="custom" className="h-7 w-7 text-trinity-orange" />
-                  <span className="rounded bg-white/10 px-2 py-0.5 font-display text-[11px] font-semibold text-trinity-orange">
-                    11
-                  </span>
+                  <CategoryIcon id="custom" className="h-7 w-7 text-white" />
                 </div>
 
-                <div className="my-3 flex h-44 flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/5 p-5 text-center">
-                  <Layers className="h-10 w-10 text-trinity-orange mb-3" strokeWidth={1.3} />
-                  <span className="font-display text-xs font-semibold uppercase tracking-wider text-white/85">
-                    6 Formats · 4 Add-Ons
-                  </span>
-                  <span className="mt-1 text-[11px] text-white/60">Interactive Pouch Builder</span>
+                <div className="my-3 flex h-48 items-center justify-center rounded-xl bg-white/5 p-5 overflow-hidden">
+                  <img
+                    src="/assets/layers/06_exploded_layers_reference.png"
+                    alt="Custom multi-layer laminate structure"
+                    className="max-h-36 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
 
-                <h3 className="mt-3 font-display text-base leading-tight tracking-tight">
-                  <span className="font-light text-white block">CUSTOM</span>
-                  <span className="font-bold text-trinity-orange block">PACKAGING</span>
+                <h3 className="mt-3 min-h-[2.75rem] font-display text-base leading-snug tracking-tight">
+                  <span className="font-semibold text-white block">Custom</span>
+                  <span className="font-bold text-white block">Packaging</span>
                 </h3>
-                <p className="mt-1 text-xs text-white/75">
+                <p className="mt-1.5 min-h-[2.5rem] text-sm text-white/85 line-clamp-2">
                   Built around your product, industry, and packaging needs
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-3 text-xs font-semibold text-trinity-orange">
-                <span>Launch Configurator</span>
+              <div className="mt-5 flex items-center justify-between border-t border-white/20 pt-3 text-xs font-semibold text-white group-hover:text-trinity-red transition-colors">
+                <span>Configure Your Pouch</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </motion.article>
@@ -337,99 +333,31 @@ export default function HomePage() {
       </section>
 
       {/* 6. CUSTOM FORMATS & ADD-ONS */}
-      <section className="border-t border-trinity-border bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <h2 className="font-display text-2xl sm:text-3xl tracking-tight">
-                <span className="font-light text-trinity-charcoal">THE TRINITY </span>
-                <span className="font-bold text-trinity-red">FORMAT STACK</span>
-              </h2>
-              <p className="mt-1 text-sm font-semibold text-trinity-charcoal/80">
-                Built around your product, industry, & packaging needs
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/custom-packaging"
-                className="text-xs font-bold text-trinity-red hover:underline"
-              >
-                Explore All Formats & Add-Ons →
-              </Link>
-              <button
-                type="button"
-                onClick={() => openConfiguratorModal(null)}
-                className="inline-flex items-center gap-2 rounded-lg bg-trinity-charcoal px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-black cursor-pointer"
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-trinity-orange" />
-                Open Interactive Configurator
-              </button>
-            </div>
-          </div>
+      <FormatTurntable onConfigure={() => openConfiguratorModal(null)} />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {CUSTOM_FORMATS.map((fmt) => (
-              <motion.button
-                key={fmt.id}
-                type="button"
-                whileHover={{ y: -3 }}
-                onClick={() => openConfiguratorModal(null)}
-                className="flex flex-col items-center rounded-xl border border-trinity-border bg-trinity-surface/40 p-4 text-center transition-colors hover:border-trinity-charcoal hover:bg-white cursor-pointer"
-              >
-                <FormatIcon id={fmt.id} className="h-9 w-9 text-trinity-charcoal mb-3" />
-                <span className="font-display text-xs font-bold text-trinity-charcoal leading-snug">
-                  {fmt.name}
-                </span>
-              </motion.button>
-            ))}
-          </div>
+      {/* 7. TRUST & CREDIBILITY */}
+      <CertifiedQuality />
 
-          <div className="mt-8 rounded-2xl border border-trinity-border bg-trinity-surface/50 p-5 sm:p-6">
-            <div className="text-xs font-bold uppercase tracking-wider text-trinity-red mb-4">
-              Functional Add-Ons
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {FUNCTIONAL_ADDONS.map((addon) => (
-                <div key={addon.id} className="rounded-xl bg-white p-4 border border-trinity-border">
-                  <div className="font-display text-xs font-bold text-trinity-charcoal">
-                    {addon.name}
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-trinity-charcoal/70">
-                    {addon.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PRE-FOOTER CALLOUT */}
-      <section className="border-t border-trinity-border bg-trinity-surface/40 py-14 sm:py-16">
+      {/* 8. PRE-FOOTER CALLOUT */}
+      <section className="border-t border-trinity-border bg-white section-padding">
         <div className="mx-auto max-w-3xl px-4 text-center">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-trinity-charcoal">
             You&apos;ve spent years perfecting your product.
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-trinity-charcoal/75">
+          <p className="mt-3 text-base text-trinity-charcoal/80 leading-[1.6]">
             We make sure it stays that way. From factory to shelf, your packaging shouldn&apos;t fail.
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex items-center justify-center">
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => openConsultationModal(null)}
-              className="inline-flex items-center gap-2 rounded-lg bg-trinity-red px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#d31f22] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-trinity-red px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#d31f22] cursor-pointer"
             >
-              Reach Out Now for a Free Consultation
+              Schedule a Consultation
               <ArrowRight className="h-4 w-4" />
             </motion.button>
-            <Link
-              href="/contact"
-              className="rounded-lg border border-trinity-border bg-white px-5 py-3 text-xs sm:text-sm font-semibold text-trinity-charcoal hover:border-trinity-charcoal"
-            >
-              Visit Contact Page
-            </Link>
           </div>
         </div>
       </section>

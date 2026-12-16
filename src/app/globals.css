@@ -4,13 +4,26 @@
   --color-trinity-charcoal: #2D2C2C;
   --color-trinity-charcoal-deep: #222121;
   --color-trinity-red: #EA2427;
-  --color-trinity-orange: #F59121;
   --color-trinity-surface: #F7F7F6;
   --color-trinity-border: #E5E4E2;
 
   --font-display: "Montserrat", sans-serif;
-  --font-stat: "Outfit", "Montserrat", sans-serif;
-  --font-body: "Segoe UI", "Source Sans 3", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --spacing-section-mobile: 3.5rem;
+  --spacing-section-desktop: 5rem;
+}
+
+.section-padding {
+  padding-top: var(--spacing-section-mobile);
+  padding-bottom: var(--spacing-section-mobile);
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: var(--spacing-section-desktop);
+    padding-bottom: var(--spacing-section-desktop);
+  }
 }
 
 :root {

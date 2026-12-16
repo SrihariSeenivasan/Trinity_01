@@ -48,7 +48,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-2 transition-colors ${
+                className={`relative py-2 transition-colors focus:outline-none ${
                   isActive
                     ? "text-trinity-red"
                     : "text-trinity-charcoal/75 hover:text-trinity-charcoal"

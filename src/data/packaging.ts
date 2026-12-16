@@ -59,10 +59,10 @@ export const BRAND_CONTACT = {
   company: "Trinity Plas Tech",
   tagline: "Custom Flexible Packaging, Built to Perform.",
   headline: "WE DON'T JUST PRINT. WE ENGINEER.",
-  address: "4/1, 5/2, Puliambedu, Noombal Village, Chennai - 600077, Tamil Nadu, India.",
+  address: "4/1, 5/2, Puliambedu, Noombal Village, Chennai\u00A0-\u00A0600077, Tamil Nadu, India.",
   phones: ["+91 98848 25555", "+91 90947 99999"],
   email: "sales@trinityplastech.com",
-  website: "www.trinityplastech.com/roto",
+  website: "www.trinityplastech.com",
 };
 
 export const BRAND_PROMISES = [

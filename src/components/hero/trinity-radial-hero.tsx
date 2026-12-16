@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, SlidersHorizontal } from "lucide-react";
 import { BRAND_CONTACT, PACKAGING_CATEGORIES } from "@/data/packaging";
 import { TrinityWave } from "@/components/brand/trinity-wave";
 import { useGlobalModals } from "@/components/modals/global-modals-provider";
@@ -30,116 +30,60 @@ export function TrinityRadialHero() {
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % PACKAGING_CATEGORIES.length);
-    }, 4000);
+    }, 3200);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, []);
 
+  const total = PACKAGING_CATEGORIES.length;
+  const prevIdx = (activeIdx - 1 + total) % total;
+  const nextIdx = (activeIdx + 1) % total;
   const activeCategory = PACKAGING_CATEGORIES[activeIdx];
-  const isLongTitle = activeCategory.titleLight.length > 13;
+  const visibleSlots = [
+    { cat: PACKAGING_CATEGORIES[prevIdx], role: "left" as const, idx: prevIdx },
+    { cat: PACKAGING_CATEGORIES[activeIdx], role: "center" as const, idx: activeIdx },
+    { cat: PACKAGING_CATEGORIES[nextIdx], role: "right" as const, idx: nextIdx },
+  ];
 
   return (
-    <section className="relative overflow-hidden bg-trinity-charcoal text-white py-3 sm:py-4 lg:py-3.5 lg:h-[calc(100svh-116px)] lg:min-h-[540px] lg:max-h-[860px] flex flex-col justify-between">
-      {/* Background Spotlight + Signature Wave Lines strictly behind watermark, product, and text */}
+    <section className="relative overflow-hidden bg-trinity-charcoal text-white py-6 lg:py-8 lg:h-[calc(100svh-116px)] lg:min-h-[560px] lg:max-h-[860px] flex flex-col justify-between">
+      {/* Background Spotlight + Signature Wave Lines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.07)_0%,rgba(45,44,44,0.98)_68%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.06)_0%,rgba(45,44,44,0.98)_68%)]"
       />
-      <TrinityWave variant="hero" className="absolute inset-0 z-[1] h-full w-full -translate-y-6 opacity-65" />
+      <TrinityWave variant="hero" className="absolute inset-0 z-[1] h-full w-full -translate-y-8 opacity-45" />
+      {/* Dark gradient overlay behind bottom headline/CTAs for crisp legibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-56 bg-gradient-to-t from-trinity-charcoal via-trinity-charcoal/90 to-transparent"
+      />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between gap-2 lg:gap-1">
-        {/* Top Micro Bar — Type names only, no numbers */}
-        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-trinity-orange">
-              Smart Factory · Chennai
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-2 font-stat text-xs font-medium uppercase tracking-[0.12em] text-white/75">
-              <span className="h-1 w-1 rounded-full bg-trinity-red" />
-              {activeCategory.titleLight} {activeCategory.titleBold}
-            </span>
-          </div>
-
-          {/* Category Switcher Pills (Type Names Only) */}
-          <div
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="flex items-center gap-1.5"
-          >
-            <button
-              type="button"
-              aria-label="Previous product"
-              onClick={() =>
-                setActiveIdx(
-                  (prev) => (prev - 1 + PACKAGING_CATEGORIES.length) % PACKAGING_CATEGORIES.length
-                )
-              }
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-white/5 text-white hover:border-trinity-orange hover:text-trinity-orange cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-            </button>
-            <div className="hidden xl:flex items-center gap-1">
-              {PACKAGING_CATEGORIES.map((cat, idx) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className={`rounded-md px-2.5 py-1 font-stat text-[11px] font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
-                    idx === activeIdx
-                      ? "bg-trinity-red text-white shadow-sm"
-                      : "bg-white/5 text-white/65 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {SHORT_CATEGORY_LABELS[cat.id] ?? cat.titleLight}
-                </button>
-              ))}
-            </div>
-            <div className="flex xl:hidden items-center px-2 font-stat text-[11px] font-medium tracking-wide text-white/80">
-              {SHORT_CATEGORY_LABELS[activeCategory.id] ?? activeCategory.titleLight}
-            </div>
-            <button
-              type="button"
-              aria-label="Next product"
-              onClick={() => setActiveIdx((prev) => (prev + 1) % PACKAGING_CATEGORIES.length)}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-white/5 text-white hover:border-trinity-orange hover:text-trinity-orange cursor-pointer"
-            >
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between gap-2">
+        {/* Top Micro Bar — Single clean label */}
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/85">
+            Smart Factory · Chennai
+          </span>
         </div>
 
-        {/* CENTERPIECE: Clean Editorial Product Name Watermark + Big Standalone Product PNG */}
-        <div className="relative flex-1 min-h-0 flex flex-col items-center justify-center py-1">
-          {/* Background Giant Product Name Watermark — clean smooth gradient fill, no harsh stroke */}
+        {/* CENTERPIECE: Big Standalone Product PNG + Subtle Watermark */}
+        <div
+          className="relative flex-1 min-h-0 flex flex-col items-center justify-center"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none z-0"
+            className="pointer-events-none absolute inset-x-0 top-[46%] -translate-y-1/2 select-none text-center text-[6.5vw] font-black uppercase leading-[0.95] tracking-tight z-0"
           >
-            <AnimatePresence mode="sync">
-              <motion.div
-                key={`watermark-${activeCategory.id}`}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.02 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 flex flex-col items-center justify-center text-center leading-[0.9] tracking-[0.04em] uppercase font-stat font-extrabold w-full px-2"
-              >
-                <span
-                  className={`block whitespace-nowrap bg-gradient-to-b from-white/[0.12] via-white/[0.05] to-transparent bg-clip-text text-transparent ${
-                    isLongTitle
-                      ? "text-[clamp(1.85rem,5.5vw,5rem)]"
-                      : "text-[clamp(2.5rem,7.8vw,6.75rem)]"
-                  }`}
-                >
-                  {activeCategory.titleLight}
-                </span>
-                <span className="block whitespace-nowrap text-[clamp(2.6rem,8.2vw,7.25rem)] bg-gradient-to-b from-trinity-orange/[0.14] via-trinity-red/[0.06] to-transparent bg-clip-text text-transparent">
-                  {activeCategory.titleBold}
-                </span>
-              </motion.div>
-            </AnimatePresence>
+            <span className="block whitespace-nowrap bg-gradient-to-b from-white/[0.07] to-white/[0.02] bg-clip-text text-transparent">
+              {activeCategory.titleLight}
+            </span>
+            <span className="block bg-gradient-to-b from-orange-500/[0.16] via-orange-500/[0.06] to-transparent bg-clip-text text-transparent">
+              {activeCategory.titleBold}
+            </span>
           </div>
 
           {/* Center Stage: Big Standalone Product PNG */}
@@ -156,7 +100,7 @@ export function TrinityRadialHero() {
                 }
               }}
               aria-label={`Inspect ${activeCategory.titleLight} ${activeCategory.titleBold} engineering details`}
-              className="relative flex flex-1 min-h-[240px] sm:min-h-[300px] max-h-[480px] w-full max-w-[440px] sm:max-w-[580px] lg:max-w-[700px] items-center justify-center cursor-pointer group"
+              className="relative flex flex-1 min-h-[240px] sm:min-h-[300px] max-h-[480px] w-full items-center justify-center cursor-pointer group"
             >
               {/* Soft ground shadow & clean neutral halo behind the product alone */}
               <div
@@ -168,68 +112,88 @@ export function TrinityRadialHero() {
                 className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-6 w-[62%] rounded-full bg-black/75 blur-xl"
               />
 
-              <AnimatePresence mode="sync">
-                <motion.img
-                  key={activeCategory.id}
-                  src={activeCategory.image}
-                  alt={activeCategory.imageAlt}
-                  initial={{ opacity: 0, scale: 0.94, y: 14, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.95, y: -12, filter: "blur(4px)" }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 m-auto z-10 h-full max-h-[clamp(240px,48svh,460px)] w-auto max-w-full object-contain drop-shadow-[0_26px_34px_rgba(0,0,0,0.82)] transition-transform duration-300 group-hover:scale-[1.03]"
-                />
+              <AnimatePresence mode="popLayout" initial={false}>
+                {visibleSlots.map(({ cat, role, idx }) => {
+                  const isCenter = role === "center";
+                  const target =
+                    role === "left"
+                      ? { x: "-34vw", y: "-26%", scale: 0.46, opacity: 0.55, zIndex: 10 }
+                      : role === "right"
+                      ? { x: "34vw", y: "-26%", scale: 0.46, opacity: 0.55, zIndex: 10 }
+                      : { x: "0%", y: "4%", scale: 1, opacity: 1, zIndex: 20 };
+
+                  return (
+                    <motion.img
+                      key={cat.id}
+                      src={cat.image}
+                      alt={cat.imageAlt}
+                      initial={{ x: "52vw", y: "-32%", scale: 0.36, opacity: 0 }}
+                      animate={target}
+                      exit={{ x: "-52vw", y: "-32%", scale: 0.36, opacity: 0 }}
+                      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isCenter) {
+                          openProductModal(cat);
+                        } else {
+                          setActiveIdx(idx);
+                        }
+                      }}
+                      className={`absolute inset-0 m-auto h-full max-h-[clamp(250px,48svh,460px)] w-auto max-w-full object-contain drop-shadow-[0_26px_34px_rgba(0,0,0,0.82)] cursor-pointer ${
+                        isCenter ? "hover:scale-[1.03]" : "hover:opacity-90"
+                      }`}
+                    />
+                  );
+                })}
               </AnimatePresence>
             </div>
           </div>
         </div>
 
-        {/* BOTTOM BAR: Left Bold Headline + CTAs | Right Clean Geometric Stat */}
+        {/* BOTTOM BAR: Left Sentence-Case Headline + Single Primary CTA | Right Clean Stat */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 pt-1">
           <div className="max-w-xl">
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-[clamp(1.75rem,3.8svh,2.5rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-white">
-              WE DON&apos;T JUST PRINT.
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[clamp(2rem,4.2svh,2.75rem)] font-semibold leading-[1.12] tracking-tight text-white">
+              We don&apos;t just print.
               <br />
-              WE ENGINEER.
+              We engineer.
             </h1>
-            <p className="mt-2 text-xs sm:text-sm text-white/75 leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-white/80 leading-relaxed">
               {BRAND_CONTACT.tagline} Built for drop, burst, and seal performance across real-world
               transport, storage, and climate conditions.
             </p>
 
-            <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => openProductModal(activeCategory)}
-                className="inline-flex items-center gap-2 rounded-lg bg-trinity-red px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-black/30 hover:bg-[#d31f22] cursor-pointer"
-              >
-                Inspect {SHORT_CATEGORY_LABELS[activeCategory.id] ?? activeCategory.titleLight}
-                <ArrowRight className="h-4 w-4" />
-              </motion.button>
-
+            <div className="mt-4 flex flex-wrap items-center gap-5">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openConfiguratorModal(activeCategory)}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-trinity-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/30 hover:bg-[#d31f22] cursor-pointer"
               >
-                <SlidersHorizontal className="h-4 w-4 text-trinity-orange" />
-                Configure Pouch
+                <SlidersHorizontal className="h-4 w-4" />
+                Configure Your Pouch
               </motion.button>
+
+              <button
+                type="button"
+                onClick={() => openProductModal(activeCategory)}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors cursor-pointer"
+              >
+                Inspect {SHORT_CATEGORY_LABELS[activeCategory.id] ?? activeCategory.titleLight}
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
           {/* Bottom-Right Clean Geometric Stat */}
           <div className="lg:text-right shrink-0">
-            <div className="font-stat text-5xl sm:text-6xl lg:text-[clamp(3.25rem,8svh,5rem)] font-bold leading-none tracking-tight select-none bg-gradient-to-br from-white via-trinity-orange to-trinity-red bg-clip-text text-transparent">
-              100%
+            <div className="font-display text-4xl sm:text-5xl lg:text-[clamp(2.75rem,6.5svh,4rem)] font-bold leading-none tracking-tight select-none text-white">
+              99.94%
             </div>
-            <div className="mt-1 inline-flex items-center gap-2 font-stat text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-white/80">
-              <span className="h-[2px] w-4 rounded-full bg-trinity-orange" />
-              Zero-Defect Batch Tracking
+            <div className="mt-1.5 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
+              <span className="h-[2px] w-4 rounded-full bg-trinity-red" />
+              IoT-Verified Batch Pass Rate
             </div>
           </div>
         </div>

@@ -87,8 +87,8 @@ function LayerIcon({
 }
 
 export function EngineeredFromWithin() {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [activeIdx, setActiveIdx] = useState<number | null>(0);
+  const [isExpanded, setIsExpanded] = useState(true);
   const completePouchRef = useRef<HTMLImageElement | null>(null);
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -194,21 +194,21 @@ export function EngineeredFromWithin() {
   const activeLayer = activeIdx !== null ? LAMINATE_LAYERS[activeIdx] : null;
 
   return (
-    <section className="relative overflow-hidden border-b border-trinity-border bg-white py-16 sm:py-24">
+    <section className="relative overflow-hidden border-b border-trinity-border bg-white section-padding">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT COLUMN: Title, Instruction & 4 Interactive Layer Cards */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <div className="flex items-center gap-3 mb-3">
-              <span className="h-7 w-[2px] bg-trinity-orange" />
-              <h2 className="font-display text-3xl sm:text-4xl tracking-tight text-trinity-charcoal">
-                <span className="font-light">ENGINEERED </span>
-                <span className="font-bold text-trinity-red">FROM WITHIN</span>
+              <span className="h-7 w-[2px] bg-trinity-red" />
+              <h2 className="font-display text-2xl sm:text-3xl tracking-tight text-trinity-charcoal">
+                <span className="font-semibold">Engineered </span>
+                <span className="font-bold text-trinity-red">From Within</span>
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-trinity-charcoal/75 leading-relaxed">
-              Explore the 4-ply laminate structure.
+            <p className="text-base sm:text-[17px] text-trinity-charcoal/80 leading-[1.6]">
+              Explore the 4-ply laminate structure. Hover any layer to inspect its role in the exploded cross-section.
             </p>
 
             {/* Interactive Layer List */}
@@ -231,7 +231,7 @@ export function EngineeredFromWithin() {
                     onClick={() =>
                       setActiveIdx((prev) => (prev === idx ? null : idx))
                     }
-                    className={`group relative w-full overflow-hidden rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
+                    className={`group relative w-full min-h-[82px] overflow-hidden rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                       isSelected
                         ? "border-trinity-red/45 bg-trinity-surface shadow-[0_14px_30px_-14px_rgba(234,36,39,0.22)]"
                         : "border-trinity-border bg-white hover:border-trinity-charcoal/30 hover:bg-trinity-surface/50"
@@ -257,11 +257,11 @@ export function EngineeredFromWithin() {
                           <LayerIcon icon={layer.icon} className="h-4 w-4" />
                         </span>
                         <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-stat text-[11px] font-bold uppercase tracking-widest text-trinity-red">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-xs font-bold uppercase tracking-widest text-trinity-red">
                               {layer.code}
                             </span>
-                            <span className="text-[11px] font-medium text-trinity-charcoal/55">
+                            <span className="text-sm font-medium text-trinity-charcoal">
                               · {layer.material}
                             </span>
                           </div>
@@ -271,7 +271,7 @@ export function EngineeredFromWithin() {
                         </div>
                       </div>
 
-                      <span className="hidden sm:inline-block rounded-full border border-trinity-border bg-white px-2.5 py-0.5 font-stat text-[11px] font-semibold text-trinity-charcoal/80 shrink-0">
+                      <span className="hidden sm:inline-block rounded-full border border-trinity-border bg-white px-2.5 py-0.5 font-display text-xs font-semibold text-trinity-charcoal/85 shrink-0">
                         {layer.benefit}
                       </span>
                     </div>
@@ -319,7 +319,7 @@ export function EngineeredFromWithin() {
           </div>
 
           {/* RIGHT COLUMN: Clean White 3D Pouch & Independent Layer Visualization */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <div
               ref={stageRef}
               className="relative flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-trinity-charcoal p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] overflow-hidden text-white"
@@ -347,16 +347,16 @@ export function EngineeredFromWithin() {
                     setIsExpanded((prev) => !prev);
                     setActiveIdx(null);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-stat text-[11px] font-medium text-white/85 backdrop-blur-sm transition-colors hover:border-trinity-orange hover:text-trinity-orange cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-display text-xs font-medium text-white/85 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-white cursor-pointer"
                 >
                   {isExpanded ? (
                     <>
-                      <Minimize2 className="h-3.5 w-3.5 text-trinity-orange" />
+                      <Minimize2 className="h-3.5 w-3.5 text-trinity-red" />
                       Assemble Pouch
                     </>
                   ) : (
                     <>
-                      <Maximize2 className="h-3.5 w-3.5 text-trinity-orange" />
+                      <Maximize2 className="h-3.5 w-3.5 text-trinity-red" />
                       Expand Layers
                     </>
                   )}

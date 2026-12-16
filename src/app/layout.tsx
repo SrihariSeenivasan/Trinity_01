@@ -40,7 +40,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: BRAND_CONTACT.company,
-  url: "https://www.trinityplastech.com/roto",
+  url: "https://www.trinityplastech.com",
   logo: "https://www.trinityplastech.com/assets/logo-light.png",
   email: BRAND_CONTACT.email,
   telephone: "+91-98848-25555",
@@ -65,7 +65,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
