@@ -59,14 +59,14 @@ export function ConsultationModal({ open, onOpenChange, prefill }: ConsultationM
       title="Free Engineering Consultation"
       description="Reach out to Trinity Plas Tech for custom flexible packaging"
     >
-      <div className="bg-trinity-charcoal px-6 py-5 pr-16 text-white">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-trinity-orange">
+      <div className="bg-[#F59121] px-6 py-5 pr-16 text-white">
+        <span className="inline-flex items-center rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[#EA2427]">
           Engineering Desk · Chennai
         </span>
-        <h2 className="mt-1 font-display text-xl font-bold tracking-tight">
-          REQUEST A FREE <span className="text-trinity-red">CONSULTATION</span>
+        <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-white">
+          REQUEST A FREE <span className="text-[#EA2427]">CONSULTATION</span>
         </h2>
-        <p className="mt-1 text-xs text-white/75">
+        <p className="mt-1 text-xs text-white/95">
           Tell us your product, shelf-life target, and line speed. We engineer the structure around it.
         </p>
       </div>
@@ -205,7 +205,7 @@ export function ConsultationModal({ open, onOpenChange, prefill }: ConsultationM
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
-                  className="rounded-lg bg-trinity-charcoal px-5 py-2 text-xs font-semibold text-white hover:bg-black cursor-pointer"
+                  className="rounded-lg bg-[#EA2427] px-5 py-2 text-xs font-semibold text-white hover:bg-[#d31f22] cursor-pointer"
                 >
                   Return to Showcase
                 </button>

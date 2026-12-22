@@ -139,7 +139,7 @@ export function CertifiedQuality() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 md:mb-7 lg:mb-8">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-2">
-                <span className="inline-block rounded border border-[#E6E4DF] bg-white px-2.5 py-0.5 font-mono text-xs font-medium uppercase tracking-wider text-[#1F2023]">
+                <span className="inline-block rounded border border-[#EA2427]/25 bg-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#EA2427]">
                   JOB 2026-0412 · QC PASSED
                 </span>
                 <span className="font-mono text-xs text-[#5B5F66]">
@@ -206,7 +206,7 @@ export function CertifiedQuality() {
                   initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
                   animate={inView ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: 0.4, delay: 0.1 }}
-                  className="flex flex-col justify-between rounded-[14px] md:rounded-2xl border border-[#E6E4DF] border-t-2 border-t-dashed border-t-[#1F2023]/30 bg-white p-4 md:p-5"
+                  className="flex flex-col justify-between rounded-[14px] md:rounded-2xl border border-[#E6E4DF] border-t-2 border-t-dashed border-t-[#EA2427]/35 bg-white p-4 md:p-5"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -280,8 +280,8 @@ export function CertifiedQuality() {
               onBlur={() => setIsPaused(false)}
               className="lg:col-span-5 flex flex-col justify-between overflow-hidden rounded-[14px] md:rounded-2xl border border-[#E6E4DF] bg-white"
             >
-              {/* Thin Charcoal Header Strip */}
-              <div className="bg-[#1F2023] px-5 py-2.5 flex items-center justify-between text-white">
+              {/* Thin Red Header Strip */}
+              <div className="bg-[#EA2427] px-5 py-2.5 flex items-center justify-between text-white">
                 <span className="font-mono text-xs font-medium uppercase tracking-wider">
                   PROOF {proofNum} / 0{TESTIMONIALS.length} · CLIENT SIGN-OFF
                 </span>
@@ -360,8 +360,8 @@ export function CertifiedQuality() {
                           aria-label={`View proof 0${idx + 1} from ${t.name}`}
                           className={`rounded border px-2.5 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[#E11D2E] bg-[#E11D2E] text-white"
-                              : "border-[#E6E4DF] bg-white text-[#5B5F66] hover:border-[#1F2023]/40 hover:text-[#1F2023]"
+                              ? "border-[#EA2427] bg-[#EA2427] text-white"
+                              : "border-[#E6E4DF] bg-white text-[#5B5F66] hover:border-[#EA2427]/45 hover:text-[#EA2427]"
                           }`}
                         >
                           0{idx + 1}

@@ -29,21 +29,25 @@ export function SolutionsView() {
   return (
     <div className="bg-white text-trinity-charcoal">
       {/* Header */}
-      <section className="relative overflow-hidden bg-trinity-charcoal text-white py-14 sm:py-20">
-        <TrinityWave variant="footer" className="absolute inset-0 h-full w-full opacity-50" />
+      <section className="relative overflow-hidden bg-[#F59121] text-white py-14 sm:py-20">
+        <TrinityWave variant="footer" tone="onOrange" className="absolute inset-0 h-full w-full opacity-80" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F59121]/55 via-[#F59121]/18 to-transparent"
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs text-white/60 mb-5">
-            <Link href="/" className="hover:text-trinity-orange">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/85 mb-5">
+            <Link href="/" className="hover:underline">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-white">Packaging Solutions</span>
+            <span className="text-white font-semibold">Packaging Solutions</span>
           </nav>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
-            INDUSTRY <span className="text-trinity-orange">PACKAGING SOLUTIONS</span>
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            INDUSTRY <span className="text-[#EA2427]">PACKAGING SOLUTIONS</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/80 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/95 leading-relaxed">
             Explore all 7 engineered packaging systems—complete with the challenge, engineering
             solution, and Trinity Tech Stack. Click any category to open its interactive modal.
           </p>
@@ -59,8 +63,8 @@ export function SolutionsView() {
               onClick={() => setFilterId("all")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer ${
                 filterId === "all"
-                  ? "bg-trinity-charcoal text-white"
-                  : "bg-trinity-surface text-trinity-charcoal hover:bg-trinity-border/50"
+                  ? "bg-[#EA2427] text-white"
+                  : "bg-[#FFF8F1] text-trinity-charcoal hover:bg-[#F59121]/20"
               }`}
             >
               All 7 Industries
@@ -72,8 +76,8 @@ export function SolutionsView() {
                 onClick={() => setFilterId(cat.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer ${
                   filterId === cat.id
-                    ? "bg-trinity-red text-white"
-                    : "bg-trinity-surface text-trinity-charcoal hover:bg-trinity-border/50"
+                    ? "bg-[#EA2427] text-white"
+                    : "bg-[#FFF8F1] text-trinity-charcoal hover:bg-[#F59121]/20"
                 }`}
               >
                 {cat.titleLight}
@@ -109,11 +113,11 @@ export function SolutionsView() {
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Left Studio Card */}
-                <div className="lg:col-span-4 flex flex-col justify-between bg-trinity-surface/40 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-trinity-border">
+                <div className="lg:col-span-4 flex flex-col justify-between bg-[#FFF8F1]/70 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#F59121]/20">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <CategoryIcon id={category.id} className="h-7 w-7 text-trinity-charcoal" />
-                      <span className="rounded bg-trinity-charcoal px-2 py-0.5 font-display text-[11px] font-semibold text-white">
+                      <CategoryIcon id={category.id} className="h-7 w-7 text-[#EA2427]" />
+                      <span className="rounded bg-[#EA2427] px-2 py-0.5 font-display text-[11px] font-semibold text-white">
                         SPEC {category.code}
                       </span>
                     </div>
@@ -141,9 +145,9 @@ export function SolutionsView() {
                     <button
                       type="button"
                       onClick={() => openProductModal(category)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-trinity-charcoal px-4 py-2.5 text-xs font-semibold text-white hover:bg-black cursor-pointer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#EA2427] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#d31f22] cursor-pointer"
                     >
-                      <Layers className="h-3.5 w-3.5 text-trinity-orange" />
+                      <Layers className="h-3.5 w-3.5 text-white" />
                       Open Interactive Layer Modal
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
@@ -201,7 +205,7 @@ export function SolutionsView() {
                         >
                           <TechStackIcon
                             name={tech.iconName}
-                            className="h-6 w-6 text-trinity-charcoal mb-2.5"
+                            className="h-6 w-6 text-[#EA2427] mb-2.5"
                           />
                           <h4 className="font-display text-xs font-bold text-trinity-charcoal">
                             {tech.title}

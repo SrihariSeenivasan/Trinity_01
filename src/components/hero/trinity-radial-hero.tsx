@@ -47,23 +47,23 @@ export function TrinityRadialHero() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-trinity-charcoal text-white py-6 lg:py-8 lg:h-[calc(100svh-116px)] lg:min-h-[560px] lg:max-h-[860px] flex flex-col justify-between">
+    <section className="relative overflow-hidden bg-[#F59121] text-[#1F2023] py-6 lg:py-8 lg:h-[calc(100svh-116px)] lg:min-h-[560px] lg:max-h-[860px] flex flex-col justify-between">
       {/* Background Spotlight + Signature Wave Lines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.06)_0%,rgba(45,44,44,0.98)_68%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.24)_0%,rgba(245,145,33,0.98)_68%)]"
       />
-      <TrinityWave variant="hero" className="absolute inset-0 z-[1] h-full w-full -translate-y-8 opacity-45" />
-      {/* Dark gradient overlay behind bottom headline/CTAs for crisp legibility */}
+      <TrinityWave variant="hero" tone="onOrange" className="absolute inset-0 z-[1] h-full w-full -translate-y-8 opacity-80" />
+      {/* Gradient overlay behind bottom headline/CTAs for crisp legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-56 bg-gradient-to-t from-trinity-charcoal via-trinity-charcoal/90 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-52 bg-gradient-to-t from-[#F59121]/95 via-[#F59121]/55 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between gap-2">
         {/* Top Micro Bar — Single clean label */}
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/85">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#EA2427] shadow-xs">
             Smart Factory · Chennai
           </span>
         </div>
@@ -78,10 +78,10 @@ export function TrinityRadialHero() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-[46%] -translate-y-1/2 select-none text-center text-[6.5vw] font-black uppercase leading-[0.95] tracking-tight z-0"
           >
-            <span className="block whitespace-nowrap bg-gradient-to-b from-white/[0.07] to-white/[0.02] bg-clip-text text-transparent">
+            <span className="block whitespace-nowrap bg-gradient-to-b from-white/[0.48] to-white/[0.16] bg-clip-text text-transparent">
               {activeCategory.titleLight}
             </span>
-            <span className="block bg-gradient-to-b from-orange-500/[0.16] via-orange-500/[0.06] to-transparent bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-b from-[#EA2427]/[0.45] via-[#EA2427]/[0.26] to-[#EA2427]/[0.1] bg-clip-text text-transparent">
               {activeCategory.titleBold}
             </span>
           </div>
@@ -153,12 +153,12 @@ export function TrinityRadialHero() {
         {/* BOTTOM BAR: Left Sentence-Case Headline + Single Primary CTA | Right Clean Stat */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 pt-1">
           <div className="max-w-xl">
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[clamp(2rem,4.2svh,2.75rem)] font-semibold leading-[1.12] tracking-tight text-white">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[clamp(2rem,4.2svh,2.75rem)] font-semibold leading-[1.12] tracking-tight text-[#1F2023]">
               We don&apos;t just print.
               <br />
               We engineer.
             </h1>
-            <p className="mt-2.5 text-sm sm:text-base text-white/80 leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-[#1F2023]/85 leading-relaxed">
               {BRAND_CONTACT.tagline} Built for drop, burst, and seal performance across real-world
               transport, storage, and climate conditions.
             </p>
@@ -169,7 +169,7 @@ export function TrinityRadialHero() {
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openConfiguratorModal(activeCategory)}
-                className="inline-flex items-center gap-2 rounded-lg bg-trinity-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/30 hover:bg-[#d31f22] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-trinity-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/20 hover:bg-[#d31f22] cursor-pointer"
               >
                 <SlidersHorizontal className="h-4 w-4" />
                 Configure Your Pouch
@@ -178,7 +178,7 @@ export function TrinityRadialHero() {
               <button
                 type="button"
                 onClick={() => openProductModal(activeCategory)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#FFF3E3] underline underline-offset-4 decoration-white/60 hover:decoration-white transition-colors cursor-pointer"
               >
                 Inspect {SHORT_CATEGORY_LABELS[activeCategory.id] ?? activeCategory.titleLight}
                 <ArrowRight className="h-4 w-4" />
@@ -188,10 +188,10 @@ export function TrinityRadialHero() {
 
           {/* Bottom-Right Clean Geometric Stat */}
           <div className="lg:text-right shrink-0">
-            <div className="font-display text-4xl sm:text-5xl lg:text-[clamp(2.75rem,6.5svh,4rem)] font-bold leading-none tracking-tight select-none text-white">
+            <div className="font-display text-4xl sm:text-5xl lg:text-[clamp(2.75rem,6.5svh,4rem)] font-bold leading-none tracking-tight select-none text-white drop-shadow-[0_2px_10px_rgba(180,80,0,0.28)]">
               99.94%
             </div>
-            <div className="mt-1.5 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
+            <div className="mt-1.5 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white/95">
               <span className="h-[2px] w-4 rounded-full bg-trinity-red" />
               IoT-Verified Batch Pass Rate
             </div>

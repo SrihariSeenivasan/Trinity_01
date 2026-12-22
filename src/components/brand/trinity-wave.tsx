@@ -6,14 +6,19 @@ import gsap from "gsap";
 interface TrinityWaveProps {
   className?: string;
   variant?: "hero" | "footer";
+  tone?: "default" | "onOrange";
 }
 
 /**
- * Signature orange-to-red multi-line parametric wave graphic.
- * Brand Guideline (Page 05): "Orange-to-red line wave, on charcoal only.
- * Use on covers and back pages; keep text and logo clear of it."
+ * Signature multi-line parametric wave graphic using Trinity Brand Guideline colors:
+ * - "default": Orange (#F59121) -> Red (#EA2427) for charcoal backgrounds
+ * - "onOrange": White (#FFFFFF) -> Red (#EA2427) for Trinity Orange (#F59121) backgrounds
  */
-export function TrinityWave({ className = "", variant = "hero" }: TrinityWaveProps) {
+export function TrinityWave({
+  className = "",
+  variant = "hero",
+  tone = "onOrange",
+}: TrinityWaveProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
@@ -26,7 +31,7 @@ export function TrinityWave({ className = "", variant = "hero" }: TrinityWavePro
         paths,
         { opacity: 0, y: 12 },
         {
-          opacity: 0.78,
+          opacity: 0.92,
           y: 0,
           duration: 1.1,
           stagger: 0.014,
@@ -75,19 +80,35 @@ export function TrinityWave({ className = "", variant = "hero" }: TrinityWavePro
       className={`pointer-events-none select-none ${className}`}
     >
       <defs>
-        <linearGradient id={`trinityWaveGrad-${variant}`} x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#F59121" />
-          <stop offset="52%" stopColor="#EF5B24" />
-          <stop offset="100%" stopColor="#EA2427" />
+        <linearGradient
+          id={`trinityWaveGrad-${variant}-${tone}`}
+          x1="0%"
+          y1="100%"
+          x2="100%"
+          y2="0%"
+        >
+          {tone === "onOrange" ? (
+            <>
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
+              <stop offset="48%" stopColor="#FFFFFF" stopOpacity="0.62" />
+              <stop offset="100%" stopColor="#EA2427" stopOpacity="0.95" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#F59121" />
+              <stop offset="52%" stopColor="#EF5B24" />
+              <stop offset="100%" stopColor="#EA2427" />
+            </>
+          )}
         </linearGradient>
       </defs>
       {lines.map((line, i) => (
         <path
           key={i}
           d={line.d}
-          stroke={`url(#trinityWaveGrad-${variant})`}
-          strokeWidth={1.15}
-          strokeOpacity={0.55 + line.t * 0.35}
+          stroke={`url(#trinityWaveGrad-${variant}-${tone})`}
+          strokeWidth={tone === "onOrange" ? 1.45 : 1.15}
+          strokeOpacity={tone === "onOrange" ? 0.55 + line.t * 0.42 : 0.55 + line.t * 0.35}
           className="wave-ribbon-line"
         />
       ))}

@@ -28,22 +28,26 @@ export function ContactView({ faqs }: { faqs: ContactFaqItem[] }) {
   return (
     <div className="bg-white text-trinity-charcoal">
       {/* Header */}
-      <section className="relative overflow-hidden bg-trinity-charcoal text-white py-14 sm:py-20">
-        <TrinityWave variant="footer" className="absolute inset-0 h-full w-full opacity-50" />
+      <section className="relative overflow-hidden bg-[#F59121] text-white py-14 sm:py-20">
+        <TrinityWave variant="footer" tone="onOrange" className="absolute inset-0 h-full w-full opacity-80" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F59121]/55 via-[#F59121]/18 to-transparent"
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs text-white/60 mb-5">
-            <Link href="/" className="hover:text-trinity-orange">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/85 mb-5">
+            <Link href="/" className="hover:underline">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-white">Contact</span>
+            <span className="text-white font-semibold">Contact</span>
           </nav>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
             YOU&apos;VE SPENT YEARS PERFECTING{" "}
-            <span className="text-trinity-orange">YOUR PRODUCT.</span>
+            <span className="text-[#EA2427]">YOUR PRODUCT.</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/80 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/95 leading-relaxed">
             We make sure it stays that way. From factory to shelf, your packaging shouldn&apos;t
             fail. Reach out now for a free engineering consultation.
           </p>
@@ -65,7 +69,7 @@ export function ContactView({ faqs }: { faqs: ContactFaqItem[] }) {
               </p>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-trinity-border bg-trinity-surface/50 p-6">
+            <div className="space-y-4 rounded-2xl border border-[#F59121]/30 bg-[#FFF8F1] p-6">
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-trinity-red shrink-0 mt-0.5" />
                 <div>
@@ -222,7 +226,7 @@ export function ContactView({ faqs }: { faqs: ContactFaqItem[] }) {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="rounded-lg border border-trinity-charcoal px-4 py-2 text-xs font-semibold hover:bg-trinity-charcoal hover:text-white cursor-pointer"
+                  className="rounded-lg border border-[#EA2427] px-4 py-2 text-xs font-semibold text-[#EA2427] hover:bg-[#EA2427] hover:text-white transition-colors cursor-pointer"
                 >
                   Send Another Inquiry
                 </button>
@@ -279,7 +283,7 @@ export function ContactView({ faqs }: { faqs: ContactFaqItem[] }) {
       </section>
 
       {/* Crawlable FAQs */}
-      <section className="py-14 sm:py-16 bg-trinity-surface/40">
+      <section className="py-14 sm:py-16 bg-[#FFF8F1]/60">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-bold text-trinity-charcoal mb-6">
             Engineering & Ordering FAQs

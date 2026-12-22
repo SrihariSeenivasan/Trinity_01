@@ -110,10 +110,10 @@ export function SmartFactoryProcess() {
 
   return (
     <section
-      className="border-b border-white/10 bg-[#2D2C2C] py-14 sm:py-20 text-white"
+      className="border-b border-[#F59121]/30 bg-[#F59121] py-14 sm:py-20 text-white"
       style={{
         backgroundImage:
-          "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.14) 1px, transparent 1px)",
         backgroundSize: "32px 32px",
       }}
     >
@@ -123,16 +123,16 @@ export function SmartFactoryProcess() {
           {/* Sticky Desktop Left Column (Header + Image Frame) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <header className="mb-6 lg:mb-8">
-              <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#F59121]">
+              <p className="inline-flex items-center rounded-full bg-white/95 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#EA2427]">
                 Inside the Smart Factory
               </p>
-              <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+              <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1F2023]">
                 From raw laminate to sealed pouch, traced at every step.
               </h2>
             </header>
 
             <div className="hidden lg:block">
-              <div className="relative aspect-[4/3] max-h-[55vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#242323]">
+              <div className="relative aspect-[4/3] max-h-[55vh] w-full overflow-hidden rounded-2xl border-2 border-white/60 bg-white/20 shadow-lg">
               <AnimatePresence mode="sync" initial={false}>
                 <motion.img
                   key={activeChapter.id}
@@ -148,14 +148,14 @@ export function SmartFactoryProcess() {
             </div>
 
             {/* Compact "Now in" label & 0X / 06 counter */}
-            <div className="mt-3 flex items-center justify-between text-xs text-white/60">
+            <div className="mt-3 flex items-center justify-between text-xs text-[#1F2023]/75">
               <span>
                 Now in{" "}
-                <strong className="font-semibold text-white">
+                <strong className="font-semibold text-[#1F2023]">
                   {activeChapter.label}
                 </strong>
               </span>
-              <span className="font-mono tabular-nums text-white/60">
+              <span className="font-mono font-semibold tabular-nums text-[#1F2023]/75">
                 0{active + 1} / 0{CHAPTERS.length}
               </span>
             </div>
@@ -167,7 +167,7 @@ export function SmartFactoryProcess() {
             {/* Vertical Track */}
             <div
               aria-hidden="true"
-              className="absolute bottom-4 left-[5px] top-4 w-[2px] bg-white/15"
+              className="absolute bottom-4 left-[5px] top-4 w-[2px] bg-white/40"
             />
             <motion.div
               aria-hidden="true"
@@ -200,12 +200,12 @@ export function SmartFactoryProcess() {
                       className={`absolute -left-7 sm:-left-9 top-6 lg:top-8 h-3 w-3 rounded-full border-2 transition-colors duration-300 ${
                         isActive
                           ? "border-[#EA2427] bg-[#EA2427]"
-                          : "border-white/30 bg-[#2D2C2C]"
+                          : "border-[#EA2427]/50 bg-white"
                       }`}
                     />
 
                     {/* Mobile / Tablet Image (< lg) */}
-                    <div className="mb-4 lg:hidden overflow-hidden rounded-xl border border-white/10 bg-[#242323]">
+                    <div className="mb-4 lg:hidden overflow-hidden rounded-xl border border-white/50 bg-white/20">
                       <img
                         src={c.image}
                         alt={c.title}
@@ -218,25 +218,25 @@ export function SmartFactoryProcess() {
                     <div className="flex items-center gap-3">
                       <span
                         className={`font-display text-xs font-bold tabular-nums ${
-                          isActive ? "text-[#F59121]" : "text-white/50"
+                          isActive ? "text-[#EA2427]" : "text-[#1F2023]/60"
                         }`}
                       >
                         0{i + 1}
                       </span>
-                      <span className="h-px w-8 bg-white/20" />
-                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+                      <span className="h-px w-8 bg-white/60" />
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1F2023]/80">
                         {c.label}
                       </span>
                     </div>
 
                     {/* Heading & Body */}
-                    <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                    <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1F2023]">
                       {c.title}
                     </h3>
-                    <p className="mt-2.5 max-w-xl text-sm sm:text-base leading-relaxed text-white/80">
+                    <p className="mt-2.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#1F2023]/90">
                       {c.story}
                     </p>
-                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-white/60">
+                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#1F2023]/75">
                       {c.description}
                     </p>
 
@@ -245,7 +245,7 @@ export function SmartFactoryProcess() {
                       {c.specs.map((spec) => (
                         <li
                           key={spec}
-                          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white px-3 py-1 text-xs font-medium text-[#1F2023]"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-[#EA2427]" />
                           {spec}
@@ -260,7 +260,7 @@ export function SmartFactoryProcess() {
         </div>
 
         {/* Footer CTA */}
-        <div className="mt-10 pt-6 border-t border-white/10 flex justify-start">
+        <div className="mt-10 pt-6 border-t border-white/30 flex justify-start">
           <Link
             href="/about"
             className="inline-flex items-center gap-2 rounded-lg bg-[#EA2427] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#d31f22]"

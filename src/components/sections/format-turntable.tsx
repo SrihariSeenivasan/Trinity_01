@@ -126,7 +126,7 @@ export function FormatTurntable({ onConfigure }: FormatTurntableProps) {
                 <button
                   type="button"
                   onClick={() => setViewerOpen(true)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1F2023] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2b2d31]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#EA2427] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#d31f22] cursor-pointer"
                 >
                   Open 3D viewer
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -154,8 +154,8 @@ export function FormatTurntable({ onConfigure }: FormatTurntableProps) {
                     aria-pressed={isActive}
                     className={`group flex flex-1 cursor-pointer items-start gap-3.5 border-l-4 px-5 py-4 text-left transition-all ${
                       isActive
-                        ? "border-l-[#E11D2E] bg-[#E11D2E]/[0.05]"
-                        : "border-l-transparent hover:translate-x-[6px] hover:bg-[#FAF9F6]"
+                        ? "border-l-[#EA2427] bg-[#EA2427]/[0.05]"
+                        : "border-l-transparent hover:translate-x-[6px] hover:bg-[#FFF8F1]"
                     }`}
                   >
                     <span
@@ -198,7 +198,7 @@ export function FormatTurntable({ onConfigure }: FormatTurntableProps) {
             {ADDON_CHIPS.map((name, i) => (
               <span
                 key={name}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E6E4DF] bg-[#FAF9F6] px-3.5 py-1.5 text-xs font-medium text-[#1F2023]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F59121]/30 bg-[#FFF8F1] px-3.5 py-1.5 text-xs font-medium text-[#1F2023]"
               >
                 <span className="font-mono text-[10px] font-bold text-[#E11D2E]">
                   {String(i + 1).padStart(2, "0")}

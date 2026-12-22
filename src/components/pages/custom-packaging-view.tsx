@@ -30,21 +30,25 @@ export function CustomPackagingView() {
   return (
     <div className="bg-white text-trinity-charcoal">
       {/* Header */}
-      <section className="relative overflow-hidden bg-trinity-charcoal text-white py-14 sm:py-20">
-        <TrinityWave variant="footer" className="absolute inset-0 h-full w-full opacity-50" />
+      <section className="relative overflow-hidden bg-[#F59121] text-white py-14 sm:py-20">
+        <TrinityWave variant="footer" tone="onOrange" className="absolute inset-0 h-full w-full opacity-80" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F59121]/55 via-[#F59121]/18 to-transparent"
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs text-white/60 mb-5">
-            <Link href="/" className="hover:text-trinity-orange">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/85 mb-5">
+            <Link href="/" className="hover:underline">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-white">Custom Packaging</span>
+            <span className="text-white font-semibold">Custom Packaging</span>
           </nav>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
-            CUSTOM <span className="text-trinity-orange">PACKAGING</span>
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            CUSTOM <span className="text-[#EA2427]">PACKAGING</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/80 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/95 leading-relaxed">
             Built around your product, industry, & packaging needs. Select from The Trinity Format
             Stack and Functional Add-Ons below, or open the floating configurator modal.
           </p>
@@ -67,7 +71,7 @@ export function CustomPackagingView() {
             <button
               type="button"
               onClick={() => openConfiguratorModal(null)}
-              className="inline-flex items-center gap-2 rounded-lg border border-trinity-charcoal px-4 py-2 text-xs font-semibold text-trinity-charcoal hover:bg-trinity-charcoal hover:text-white transition-colors cursor-pointer self-start"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#EA2427] px-4 py-2 text-xs font-semibold text-[#EA2427] hover:bg-[#EA2427] hover:text-white transition-colors cursor-pointer self-start"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Open Modal Configurator
@@ -115,7 +119,7 @@ export function CustomPackagingView() {
       </section>
 
       {/* Functional Add-Ons & Live Spec Summary */}
-      <section className="py-14 sm:py-18 bg-trinity-surface/50">
+      <section className="py-14 sm:py-18 bg-[#FFF8F1]/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="text-sm font-bold uppercase tracking-wider text-trinity-red">
@@ -131,14 +135,14 @@ export function CustomPackagingView() {
                     onClick={() => toggleAddOn(addon.id)}
                     className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer ${
                       isChecked
-                        ? "border-trinity-charcoal bg-white shadow-sm"
-                        : "border-trinity-border bg-white/70 hover:border-trinity-charcoal/40"
+                        ? "border-[#EA2427] bg-white shadow-sm"
+                        : "border-trinity-border bg-white/80 hover:border-[#F59121]/60"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                         isChecked
-                          ? "border-trinity-charcoal bg-trinity-charcoal text-white"
+                          ? "border-[#EA2427] bg-[#EA2427] text-white"
                           : "border-trinity-charcoal/30 bg-white"
                       }`}
                     >
@@ -159,22 +163,22 @@ export function CustomPackagingView() {
           </div>
 
           {/* Live Engineering Spec Card */}
-          <div className="lg:col-span-5 rounded-2xl bg-trinity-charcoal p-6 sm:p-8 text-white shadow-xl">
-            <div className="text-xs font-semibold uppercase tracking-widest text-trinity-orange">
+          <div className="lg:col-span-5 rounded-2xl bg-[#F59121] p-6 sm:p-8 text-white shadow-[0_20px_50px_-20px_rgba(245,145,33,0.45)]">
+            <div className="inline-flex items-center rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[#EA2427]">
               Your Custom Specification
             </div>
-            <h3 className="mt-2 font-display text-xl font-bold">
+            <h3 className="mt-3 font-display text-xl font-bold text-white">
               {activeFormat.name}
             </h3>
 
             <div className="mt-4">
-              <label className="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
                 Target Industry
               </label>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white focus:outline-none"
+                className="w-full rounded-lg border border-white/40 bg-white/20 px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:bg-white/25"
               >
                 {PACKAGING_CATEGORIES.map((c) => {
                   const label = `${c.titleLight} ${c.titleBold}`;
@@ -187,7 +191,7 @@ export function CustomPackagingView() {
               </select>
             </div>
 
-            <div className="mt-4 border-t border-white/15 pt-4 text-xs space-y-1.5 text-white/80">
+            <div className="mt-4 border-t border-white/30 pt-4 text-xs space-y-1.5 text-white/95">
               <div>
                 <strong className="text-white">Format:</strong> {activeFormat.name}
               </div>
@@ -206,7 +210,7 @@ export function CustomPackagingView() {
                   addOns: activeAddOnNames,
                 })
               }
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-trinity-red px-5 py-3 text-xs font-semibold text-white hover:bg-[#d31f22] cursor-pointer"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#EA2427] px-5 py-3 text-xs font-semibold text-white hover:bg-[#d31f22] cursor-pointer shadow-sm"
             >
               Send Spec to Engineering Desk
               <ArrowRight className="h-4 w-4" />

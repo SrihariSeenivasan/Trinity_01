@@ -233,8 +233,8 @@ export function EngineeredFromWithin() {
                     }
                     className={`group relative w-full min-h-[82px] overflow-hidden rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                       isSelected
-                        ? "border-trinity-red/45 bg-trinity-surface shadow-[0_14px_30px_-14px_rgba(234,36,39,0.22)]"
-                        : "border-trinity-border bg-white hover:border-trinity-charcoal/30 hover:bg-trinity-surface/50"
+                        ? "border-trinity-red/45 bg-[#FFF6EC]/70 shadow-[0_14px_30px_-14px_rgba(234,36,39,0.22)]"
+                        : "border-[#F59121]/20 bg-white hover:border-[#EA2427]/40 hover:bg-[#FFF8F1]"
                     }`}
                   >
                     {/* Red Accent Bar */}
@@ -251,7 +251,7 @@ export function EngineeredFromWithin() {
                           className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                             isSelected
                               ? "bg-trinity-red text-white"
-                              : "bg-trinity-surface text-trinity-charcoal/70 group-hover:text-trinity-red"
+                              : "bg-[#EA2427]/[0.07] text-[#EA2427] group-hover:bg-[#EA2427]/15"
                           }`}
                         >
                           <LayerIcon icon={layer.icon} className="h-4 w-4" />
@@ -271,7 +271,7 @@ export function EngineeredFromWithin() {
                         </div>
                       </div>
 
-                      <span className="hidden sm:inline-block rounded-full border border-trinity-border bg-white px-2.5 py-0.5 font-display text-xs font-semibold text-trinity-charcoal/85 shrink-0">
+                      <span className="hidden sm:inline-block rounded-full border border-[#F59121]/35 bg-[#FFF6EC] px-2.5 py-0.5 font-display text-xs font-semibold text-[#C85F0A] shrink-0">
                         {layer.benefit}
                       </span>
                     </div>
@@ -322,21 +322,21 @@ export function EngineeredFromWithin() {
           <div className="lg:col-span-6">
             <div
               ref={stageRef}
-              className="relative flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-trinity-charcoal p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] overflow-hidden text-white"
+              className="relative flex flex-col items-center justify-center rounded-3xl border border-[#F59121]/40 bg-[#F59121] p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(245,145,33,0.42)] overflow-hidden text-white"
             >
               {/* Subtle Blueprint Grid + Clean Neutral Spotlight */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-45"
+                className="pointer-events-none absolute inset-0 opacity-55"
                 style={{
                   backgroundImage:
-                    "linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px)",
+                    "linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px)",
                   backgroundSize: "32px 32px",
                 }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.08)_0%,transparent_68%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.2)_0%,transparent_68%)]"
               />
 
               {/* Top-Right Expand / Assemble Button */}
@@ -347,7 +347,7 @@ export function EngineeredFromWithin() {
                     setIsExpanded((prev) => !prev);
                     setActiveIdx(null);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-display text-xs font-medium text-white/85 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/90 px-3 py-1.5 font-display text-xs font-medium text-[#1F2023] backdrop-blur-sm transition-colors hover:bg-white cursor-pointer"
                 >
                   {isExpanded ? (
                     <>
@@ -420,20 +420,20 @@ export function EngineeredFromWithin() {
               </div>
 
               {/* Connecting Indicator & Live Layer Info Strip */}
-              <div className="relative z-10 mt-6 w-full border-t border-white/10 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="relative z-10 mt-6 w-full border-t border-white/35 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <span
                     className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                      activeLayer ? "bg-trinity-red animate-pulse" : "bg-trinity-orange/70"
+                      activeLayer ? "bg-trinity-red animate-pulse" : "bg-trinity-red"
                     }`}
                   />
-                  <span className="font-stat text-xs font-bold uppercase tracking-wider text-white">
+                  <span className="font-stat text-xs font-bold uppercase tracking-wider text-[#1F2023]">
                     {activeLayer
                       ? `${activeLayer.code} · ${activeLayer.name}`
                       : "Assembled 4-Ply Pouch"}
                   </span>
                 </div>
-                <span className="text-xs font-medium text-white/65">
+                <span className="text-xs font-medium text-[#1F2023]/80">
                   {activeLayer
                     ? `${activeLayer.material} — ${activeLayer.benefit}`
                     : "Hover or tap any layer on the left to inspect"}

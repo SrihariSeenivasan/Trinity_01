@@ -61,15 +61,15 @@ export function CustomConfiguratorModal({
       description="Build around your product, industry, and packaging needs"
     >
       {/* Header */}
-      <div className="border-b border-trinity-border bg-trinity-charcoal px-6 py-5 pr-16 text-white">
-        <div className="flex items-center gap-2 text-trinity-orange text-xs font-semibold uppercase tracking-widest mb-1">
-          <SlidersHorizontal className="h-3.5 w-3.5" />
+      <div className="border-b border-[#F59121]/30 bg-[#F59121] px-6 py-5 pr-16 text-white">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[#EA2427] text-[11px] font-bold uppercase tracking-widest mb-2">
+          <SlidersHorizontal className="h-3 w-3" />
           The Trinity Format Stack
         </div>
-        <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
-          CUSTOM <span className="text-trinity-red">PACKAGING</span> CONFIGURATOR
+        <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+          CUSTOM <span className="text-[#EA2427]">PACKAGING</span> CONFIGURATOR
         </h2>
-        <p className="mt-1 text-xs sm:text-sm text-white/75">
+        <p className="mt-1 text-xs sm:text-sm text-white/95">
           Built around your product, industry, & packaging needs. Select a pouch architecture and functional add-ons.
         </p>
       </div>
@@ -92,8 +92,8 @@ export function CustomConfiguratorModal({
                   onClick={() => setSelectedCategory(label)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
-                      ? "border-trinity-charcoal bg-trinity-charcoal text-white"
-                      : "border-trinity-border bg-trinity-surface text-trinity-charcoal hover:border-trinity-charcoal/40"
+                      ? "border-[#EA2427] bg-[#EA2427] text-white"
+                      : "border-[#F59121]/25 bg-[#FFF8F1] text-trinity-charcoal hover:border-[#EA2427]/50"
                   }`}
                 >
                   {cat.titleLight} {cat.titleBold}
@@ -162,14 +162,14 @@ export function CustomConfiguratorModal({
                   onClick={() => toggleAddOn(addon.id)}
                   className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                     isChecked
-                      ? "border-trinity-charcoal bg-trinity-surface"
-                      : "border-trinity-border bg-white hover:border-trinity-charcoal/40"
+                      ? "border-[#EA2427] bg-[#FFF8F1]"
+                      : "border-trinity-border bg-white hover:border-[#F59121]/60"
                   }`}
                 >
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                       isChecked
-                        ? "border-trinity-charcoal bg-trinity-charcoal text-white"
+                        ? "border-[#EA2427] bg-[#EA2427] text-white"
                         : "border-trinity-charcoal/30 bg-white"
                     }`}
                   >
@@ -191,7 +191,7 @@ export function CustomConfiguratorModal({
       </div>
 
       {/* Footer Spec Summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-trinity-border bg-trinity-surface px-6 py-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#F59121]/25 bg-[#FFF8F1] px-6 py-4">
         <div className="text-xs text-trinity-charcoal/80">
           <span className="font-bold text-trinity-charcoal">{selectedCategory}</span>
           {" · "}

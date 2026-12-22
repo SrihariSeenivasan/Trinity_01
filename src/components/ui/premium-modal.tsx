@@ -86,7 +86,7 @@ export function PremiumModal({
                         whileTap={{ scale: 0.94 }}
                         transition={{ type: "spring", stiffness: 400, damping: 24 }}
                         aria-label="Close modal"
-                        className="absolute right-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-trinity-border bg-white/90 text-trinity-charcoal shadow-sm backdrop-blur-sm transition-colors hover:border-trinity-charcoal hover:bg-trinity-charcoal hover:text-white cursor-pointer"
+                        className="absolute right-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-trinity-border bg-white/90 text-trinity-charcoal shadow-sm backdrop-blur-sm transition-colors hover:border-[#EA2427] hover:bg-[#EA2427] hover:text-white cursor-pointer"
                       >
                         <X className="h-4 w-4" strokeWidth={1.75} />
                       </motion.button>

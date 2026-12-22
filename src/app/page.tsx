@@ -88,14 +88,14 @@ export default function HomePage() {
       {/* <TrinityCinematicHero /> */}
 
       {/* 2. INFINITE ENGINEERING MARQUEE */}
-      <div className="overflow-hidden border-y border-white/10 bg-[#222121] py-3.5 text-white">
+      <div className="overflow-hidden border-y border-white/25 bg-[#EA2427] py-3.5 text-white">
         <div className="animate-trinity-marquee flex items-center gap-10">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-3 font-display text-xs font-semibold tracking-[0.18em] text-white/80 whitespace-nowrap"
+              className="inline-flex items-center gap-3 font-display text-xs font-semibold tracking-[0.18em] text-white whitespace-nowrap"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-trinity-red" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F59121]" />
               {item}
             </span>
           ))}
@@ -136,8 +136,8 @@ export default function HomePage() {
               </div>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex items-center gap-3 rounded-xl border border-trinity-border bg-trinity-surface/70 p-3.5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-trinity-border text-trinity-red shadow-xs">
+                <div className="flex items-center gap-3 rounded-xl border border-[#EA2427]/15 bg-white p-3.5 transition-colors hover:border-[#EA2427]/40">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EA2427]/[0.07] border border-[#EA2427]/20 text-trinity-red shadow-xs">
                     <Cpu className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                   <div>
@@ -149,8 +149,8 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 rounded-xl border border-trinity-border bg-trinity-surface/70 p-3.5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-trinity-border text-trinity-red shadow-xs">
+                <div className="flex items-center gap-3 rounded-xl border border-[#EA2427]/15 bg-white p-3.5 transition-colors hover:border-[#EA2427]/40">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EA2427]/[0.07] border border-[#EA2427]/20 text-trinity-red shadow-xs">
                     <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                   <div>
@@ -167,7 +167,7 @@ export default function HomePage() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 rounded-lg bg-trinity-charcoal px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-trinity-red"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#EA2427] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#d31f22]"
                 >
                   Read Full Smart Factory Story
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -175,18 +175,18 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: Dark Industrial "Our Promise" Card */}
+            {/* Right: Orange Industrial "Our Promise" Card */}
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-trinity-charcoal p-6 sm:p-8 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]">
+              <div className="relative overflow-hidden rounded-3xl border border-[#F59121]/40 bg-[#F59121] p-6 sm:p-8 text-white shadow-[0_24px_60px_-24px_rgba(245,145,33,0.4)]">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/[0.05] blur-3xl"
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/[0.22] blur-3xl"
                 />
                 <div className="relative z-10 flex items-center justify-between mb-6">
-                  <span className="font-stat text-xs font-bold uppercase tracking-[0.18em] text-trinity-orange">
+                  <span className="inline-flex items-center rounded-full bg-white/95 px-3 py-1 font-stat text-[11px] font-bold uppercase tracking-[0.16em] text-[#EA2427]">
                     Our Promise
                   </span>
-                  <span className="font-stat text-[11px] font-medium text-white/50">
+                  <span className="font-stat text-[11px] font-semibold text-white">
                     3-Pillar Standard
                   </span>
                 </div>
@@ -195,20 +195,20 @@ export default function HomePage() {
                   {BRAND_PROMISES.map((promise, idx) => (
                     <div
                       key={promise.id}
-                      className="promise-item rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 transition-colors hover:border-trinity-orange/40"
+                      className="promise-item rounded-2xl border border-white/60 bg-white p-4 sm:p-5 shadow-sm transition-colors hover:border-[#EA2427]/50"
                     >
                       <div className="flex items-start gap-3.5">
-                        <span className="font-stat text-sm font-bold text-trinity-red pt-0.5">
+                        <span className="font-stat text-sm font-bold text-[#EA2427] pt-0.5">
                           0{idx + 1}
                         </span>
                         <div>
-                          <h3 className="font-display text-base font-bold text-white">
+                          <h3 className="font-display text-base font-bold text-[#1F2023]">
                             {promise.title}
                           </h3>
-                          <p className="mt-1 text-xs sm:text-sm font-medium text-white/85">
+                          <p className="mt-1 text-xs sm:text-sm font-medium text-[#2D2C2C]/80">
                             {promise.description}
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-white/60">
+                          <p className="mt-1 text-xs leading-relaxed text-[#5B5F66]">
                             {promise.detail}
                           </p>
                         </div>
@@ -229,7 +229,7 @@ export default function HomePage() {
       <EngineeredFromWithin />
 
       {/* 5. WHAT WE OFFER — ALL 7 CATEGORIES + CUSTOM PACKAGING MODAL TRIGGERS */}
-      <section id="solutions" className="bg-trinity-surface/50 section-padding">
+      <section id="solutions" className="bg-[#FFF8F1]/60 section-padding">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="flex items-center gap-3">
@@ -261,14 +261,14 @@ export default function HomePage() {
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 360, damping: 28 }}
                 onClick={() => openProductModal(category)}
-                className="reveal-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-trinity-border bg-white p-5 shadow-[0_6px_24px_-12px_rgba(45,44,44,0.1)] transition-shadow hover:border-trinity-charcoal/40 hover:shadow-[0_20px_40px_-16px_rgba(45,44,44,0.18)] cursor-pointer"
+                className="reveal-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F59121]/20 bg-white p-5 shadow-[0_6px_24px_-12px_rgba(45,44,44,0.08)] transition-shadow hover:border-[#EA2427]/45 hover:shadow-[0_20px_40px_-16px_rgba(234,36,39,0.16)] cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <CategoryIcon id={category.id} className="h-7 w-7 text-trinity-charcoal" />
+                    <CategoryIcon id={category.id} className="h-7 w-7 text-trinity-red" />
                   </div>
 
-                  <div className="my-3 flex h-48 items-center justify-center rounded-xl bg-trinity-surface p-5 overflow-hidden">
+                  <div className="my-3 flex h-48 items-center justify-center rounded-xl bg-[#FFF6EC]/70 p-5 overflow-hidden">
                     <img
                       src={category.image}
                       alt={category.imageAlt}
@@ -299,14 +299,14 @@ export default function HomePage() {
               whileHover={{ y: -6 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
               onClick={() => openConfiguratorModal(null)}
-              className="reveal-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-trinity-charcoal bg-trinity-charcoal p-5 text-white shadow-lg cursor-pointer"
+              className="reveal-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EA2427] bg-[#EA2427] p-5 text-white shadow-[0_18px_40px_-18px_rgba(234,36,39,0.55)] cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <CategoryIcon id="custom" className="h-7 w-7 text-white" />
                 </div>
 
-                <div className="my-3 flex h-48 items-center justify-center rounded-xl bg-white/5 p-5 overflow-hidden">
+                <div className="my-3 flex h-48 items-center justify-center rounded-xl bg-white/12 p-5 overflow-hidden">
                   <img
                     src="/assets/layers/06_exploded_layers_reference.png"
                     alt="Custom multi-layer laminate structure"
@@ -315,15 +315,15 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="mt-3 min-h-[2.75rem] font-display text-base leading-snug tracking-tight">
-                  <span className="font-semibold text-white block">Custom</span>
+                  <span className="font-semibold text-white/95 block">Custom</span>
                   <span className="font-bold text-white block">Packaging</span>
                 </h3>
-                <p className="mt-1.5 min-h-[2.5rem] text-sm text-white/85 line-clamp-2">
+                <p className="mt-1.5 min-h-[2.5rem] text-sm text-white/90 line-clamp-2">
                   Built around your product, industry, and packaging needs
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-white/20 pt-3 text-xs font-semibold text-white group-hover:text-trinity-red transition-colors">
+              <div className="mt-5 flex items-center justify-between border-t border-white/30 pt-3 text-xs font-semibold text-white group-hover:text-[#FFF3E3] transition-colors">
                 <span>Configure Your Pouch</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>

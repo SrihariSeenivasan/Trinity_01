@@ -58,23 +58,27 @@ export function AboutView() {
 
   return (
     <div ref={containerRef} className="bg-white text-trinity-charcoal">
-      {/* Charcoal Hero */}
-      <section className="relative overflow-hidden bg-trinity-charcoal text-white py-16 sm:py-24">
-        <TrinityWave variant="footer" className="absolute inset-0 h-full w-full opacity-55" />
+      {/* Orange Hero */}
+      <section className="relative overflow-hidden bg-[#F59121] text-white py-16 sm:py-24">
+        <TrinityWave variant="footer" tone="onOrange" className="absolute inset-0 h-full w-full opacity-80" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F59121]/55 via-[#F59121]/18 to-transparent"
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs text-white/60 mb-6">
-            <Link href="/" className="hover:text-trinity-orange">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/85 mb-6">
+            <Link href="/" className="hover:underline">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-white">About Us</span>
+            <span className="text-white font-semibold">About Us</span>
           </nav>
 
-          <h1 className="about-reveal font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+          <h1 className="about-reveal font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
             WE DON&apos;T JUST PRINT.{" "}
-            <span className="text-trinity-orange">WE ENGINEER.</span>
+            <span className="text-[#EA2427]">WE ENGINEER.</span>
           </h1>
-          <p className="about-reveal mt-4 max-w-2xl text-base sm:text-lg text-white/80 leading-relaxed">
+          <p className="about-reveal mt-4 max-w-2xl text-base sm:text-lg text-white/95 leading-relaxed">
             Trinity Plas Tech makes custom flexible packaging that is built to survive the journey,
             not only to look good on the shelf.
           </p>
@@ -116,7 +120,7 @@ export function AboutView() {
           </div>
 
           {/* Our Promise */}
-          <div className="lg:col-span-5 rounded-2xl border border-trinity-border bg-trinity-surface/60 p-6 sm:p-8">
+          <div className="lg:col-span-5 rounded-2xl border border-[#F59121]/30 bg-[#FFF8F1] p-6 sm:p-8">
             <h2 className="text-xs font-bold uppercase tracking-widest text-trinity-red mb-5">
               Our Promise
             </h2>
@@ -141,7 +145,7 @@ export function AboutView() {
       </section>
 
       {/* Smart Factory Grid */}
-      <section className="py-16 sm:py-20 bg-trinity-surface/50 border-b border-trinity-border">
+      <section className="py-16 sm:py-20 bg-[#FFF8F1]/60 border-b border-trinity-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <h2 className="font-display text-2xl sm:text-3xl tracking-tight">
@@ -164,7 +168,7 @@ export function AboutView() {
                   whileHover={{ y: -4 }}
                   className="rounded-2xl border border-trinity-border bg-white p-6 shadow-sm"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-trinity-border bg-trinity-surface text-trinity-charcoal mb-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#EA2427]/20 bg-[#EA2427]/[0.07] text-[#EA2427] mb-4">
                     <Icon className="h-5 w-5" strokeWidth={1.5} />
                   </div>
                   <h3 className="font-display text-base font-bold text-trinity-charcoal">
@@ -198,7 +202,7 @@ export function AboutView() {
             <button
               type="button"
               onClick={() => openConfiguratorModal(null)}
-              className="rounded-lg border border-trinity-charcoal px-5 py-3 text-xs sm:text-sm font-semibold text-trinity-charcoal hover:bg-trinity-charcoal hover:text-white transition-colors cursor-pointer"
+              className="rounded-lg border border-[#EA2427] px-5 py-3 text-xs sm:text-sm font-semibold text-[#EA2427] hover:bg-[#EA2427] hover:text-white transition-colors cursor-pointer"
             >
               Configure Custom Pouch
             </button>
